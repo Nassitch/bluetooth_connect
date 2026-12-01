@@ -2,6 +2,7 @@ import { AppleProximity, PodStatus } from '@bluetooth-connect/shared';
 
 import {
   BATTERY_LABEL,
+  CHARGING_ICON,
   CHARGING_INFO,
   IN_EAR_INFO,
   INFO_SEPARATOR,
@@ -32,6 +33,7 @@ export class BatteryFigureUtil {
       value: PercentUtil.format(status.batteryPercent),
       info: notes.length ? notes.join(INFO_SEPARATOR) : null,
       charging: status.charging,
+      icon: status.charging ? CHARGING_ICON : null,
     };
   }
 }

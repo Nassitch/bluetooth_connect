@@ -3,4 +3,5 @@ export interface BatteryFigure {
   value: string;
   info: string | null;
   charging: boolean;
+  icon: string | null;
 }
