@@ -7,13 +7,6 @@ export interface DeviceStatusStyle {
   variant: BadgeVariantType;
 }
 
-export interface BatteryFigure {
-  label: string;
-  value: string;
-  info: string | null;
-  charging: boolean;
-}
-
 export interface DeviceFact {
   label: string;
   value: string;
