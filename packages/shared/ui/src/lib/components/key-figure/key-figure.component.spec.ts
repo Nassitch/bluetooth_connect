@@ -36,4 +36,14 @@ describe('KeyFigureComponent', () => {
 
     expect(element.querySelector('ui-info-tooltip')).not.toBeNull();
   });
+
+  it('should render the icon only when provided', async () => {
+    const element: HTMLElement = fixture.nativeElement;
+    expect(element.querySelector('ui-icon')).toBeNull();
+
+    fixture.componentRef.setInput('icon', 'flash');
+    await fixture.whenStable();
+
+    expect(element.querySelector('ui-icon')).not.toBeNull();
+  });
 });

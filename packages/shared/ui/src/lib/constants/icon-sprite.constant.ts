@@ -1,4 +1,4 @@
-export const ICON_SPRITE_VERSION: string = '6d5b5392';
+export const ICON_SPRITE_VERSION: string = 'd1b818c4';
 
 export const ICON_SOLID_NAMES: ReadonlySet<string> = new Set<string>([
   'activity-solid',
@@ -23,6 +23,7 @@ export const ICON_SOLID_NAMES: ReadonlySet<string> = new Set<string>([
   'file-box-solid',
   'file-solid',
   'fingerprint-scan-solid',
+  'flash-solid',
   'folder-add-solid',
   'folder-solid',
   'home-solid',
