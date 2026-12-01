@@ -56,9 +56,30 @@ Chaque système compile sa propre version : lancer `npm run build` sous Windows 
 
 Chaque version correspond à un tag Git `vX.Y.Z`. Pousser un tag lance `.github/workflows/release.yml` :
 
-1. compilation de Windows (`.exe`, `.msi`) et Linux (`.AppImage`, `.deb`, `.rpm`) avec signature des fichiers de mise à jour, puis création d'une Release en brouillon contenant `latest.json` ;
-2. compilation de l'APK Android (arm64), signature, puis ajout à la Release et à `latest.json` ;
-3. publication de la Release.
+1. **Compilation** : Linux (`.AppImage`, `.deb`, `.rpm`), Windows (`.exe`, `.msi`) et Android (`.apk` arm64) sont compilés en parallèle et indépendamment, avec signature des fichiers de mise à jour ;
+2. **Publication** : une fois les trois plateformes prêtes, `scripts/release/publish.sh` génère `latest.json` et crée la Release. Aucune Release n'est créée si une plateforme échoue.
+
+### Compilations mémorisées
+
+Chaque plateforme calcule une empreinte (`scripts/release/fingerprint.sh`) à partir de la version et du contenu Git des fichiers dont elle dépend. Une compilation réussie est enregistrée dans le cache GitHub Actions sous cette empreinte : au run suivant du même tag, une plateforme dont l'empreinte n'a pas changé est restaurée en quelques secondes au lieu d'être recompilée.
+
+| Plateforme | Fichiers pris en compte |
+| --- | --- |
+| Toutes | `client/`, `packages/`, `crates/bluetooth-core/`, `crates/bluetooth-app/`, `Cargo.toml`, `Cargo.lock`, `package.json`, `package-lock.json`, `.github/actions/setup/`, `scripts/release/assets.sh`, `scripts/release/fingerprint.sh` |
+| Linux, Windows | `scripts/release/build-desktop.sh` |
+| Android | `crates/tauri-plugin-apk-installer/`, `scripts/release/build-android.sh` |
+
+Après un échec, corriger, fusionner sur `main`, puis repousser le même tag : seules les plateformes touchées par la correction sont recompilées.
+
+```bash
+git push --delete origin v0.1.0
+git tag -d v0.1.0
+git checkout main && git pull
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+Pour forcer la recompilation de tout, incrémenter `BUILD_CACHE_PREFIX` dans le workflow (`release-build-v1` → `release-build-v2`). Le cache GitHub conserve une entrée 7 jours sans utilisation.
 
 ```bash
 git tag v0.2.0

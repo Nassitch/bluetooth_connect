@@ -5,7 +5,6 @@ shopt -s nullglob
 source "$(dirname "$0")/assets.sh"
 
 BUNDLE_DIR="target/release/bundle"
-OUTPUT_DIR="target/desktop-release"
 
 declare -A SOURCES=(
   ["$WINDOWS_SETUP_NAME"]="$BUNDLE_DIR/nsis/*-setup.exe"
@@ -15,12 +14,15 @@ declare -A SOURCES=(
   ["$LINUX_RPM_NAME"]="$BUNDLE_DIR/rpm/*.rpm"
 )
 
-mkdir -p "$OUTPUT_DIR"
+npx tauri build --config crates/bluetooth-app/tauri.release.conf.json
+
+mkdir -p "$RELEASE_ASSETS_DIR"
 for name in "${!SOURCES[@]}"; do
   files=( ${SOURCES[$name]} )
   if (( ${#files[@]} > 0 )); then
-    cp "${files[0]}" "$OUTPUT_DIR/$name"
+    cp "${files[0]}" "$RELEASE_ASSETS_DIR/$name"
+    if [[ -f "${files[0]}.sig" ]]; then
+      cp "${files[0]}.sig" "$RELEASE_ASSETS_DIR/$name.sig"
+    fi
   fi
 done
-
-gh release upload "$GITHUB_REF_NAME" "$OUTPUT_DIR"/* --clobber

@@ -6,3 +6,4 @@ crates/bluetooth-app/gen/
 *.sqlite
 .idea/
 .serena/
+release-assets/
