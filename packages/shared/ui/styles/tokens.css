@@ -75,7 +75,7 @@
   --danger-light: #460809;
 
   /* Text colors. */
-  --primary-text: #2bb38f;
+  --primary-text: var(--primary);
   --text-primary: var(--white);
   --text-secondary: var(--gray-600);
   --text-tertiary: var(--gray-500);
