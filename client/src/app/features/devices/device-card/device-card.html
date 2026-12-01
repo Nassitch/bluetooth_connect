@@ -21,6 +21,7 @@
             [value]="battery.value"
             [info]="battery.info"
             [highlighted]="battery.charging"
+            [icon]="battery.icon"
           />
         }
       </div>
@@ -40,7 +41,7 @@
       <ui-button
         [label]="inspectLabel"
         [color]="'secondary'"
-        [icon]="{ name: 'search' }"
+        [icon]="{ name: 'search-solid' }"
         [link]="inspectLink()"
       />
     </div>

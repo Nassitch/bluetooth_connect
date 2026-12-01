@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
-import { InvokeArgs, invoke, isTauri } from '@tauri-apps/api/core';
+import { InvokeArgs } from '@tauri-apps/api/core';
+import { Event, UnlistenFn, listen } from '@tauri-apps/api/event';
 import {
+  AirPodsStatus,
   Device,
   DeviceDetails,
   DevicePreference,
@@ -12,6 +14,7 @@ import {
   ScanRequest,
   Setting,
   SettingUpdate,
+  airPodsStatusSchema,
   deviceDetailsSchema,
   deviceListSchema,
   devicePreferenceSchema,
@@ -21,12 +24,9 @@ import {
 } from '@bluetooth-connect/shared';
 import { ZodType } from 'zod';
 
-import {
-  BLUETOOTH_COMMANDS,
-  TAURI_UNAVAILABLE_MESSAGE,
-  UNKNOWN_ERROR_MESSAGE,
-} from './bluetooth.constants';
-import { BluetoothCommand } from './bluetooth.type';
+import { TauriCommandUtil } from '../tauri/tauri-command.util';
+import { BLUETOOTH_COMMANDS, BLUETOOTH_EVENTS } from './bluetooth.constants';
+import { AirPodsListener, BluetoothCommand } from './bluetooth.type';
 
 @Injectable({ providedIn: 'root' })
 export class BluetoothService {
@@ -58,25 +58,21 @@ export class BluetoothService {
     return this.call(BLUETOOTH_COMMANDS.updateSetting, settingListSchema, { update });
   }
 
-  private async call<T>(
-    command: BluetoothCommand,
-    schema: ZodType<T>,
-    args?: InvokeArgs,
-  ): Promise<T> {
-    if (!isTauri()) {
-      throw new Error(TAURI_UNAVAILABLE_MESSAGE);
-    }
-    try {
-      return schema.parse(await invoke<unknown>(command, args));
-    } catch (error: unknown) {
-      throw new Error(this.describe(error));
-    }
+  airPods(): Promise<AirPodsStatus> {
+    return this.call(BLUETOOTH_COMMANDS.airPodsStatus, airPodsStatusSchema);
   }
 
-  private describe(error: unknown): string {
-    if (typeof error === 'string') {
-      return error;
-    }
-    return error instanceof Error ? error.message : UNKNOWN_ERROR_MESSAGE;
+  async onAirPodsChange(listener: AirPodsListener): Promise<UnlistenFn> {
+    TauriCommandUtil.ensureAvailable();
+    return listen<unknown>(BLUETOOTH_EVENTS.airPodsChanged, (event: Event<unknown>): void => {
+      const status = airPodsStatusSchema.safeParse(event.payload);
+      if (status.success) {
+        listener(status.data);
+      }
+    });
+  }
+
+  private call<T>(command: BluetoothCommand, schema: ZodType<T>, args?: InvokeArgs): Promise<T> {
+    return TauriCommandUtil.invoke(command, schema, args);
   }
 }

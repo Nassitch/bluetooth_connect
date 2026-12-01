@@ -1,12 +1,16 @@
-export const ICON_SPRITE_VERSION: string = '6d5b5392';
+export const ICON_SPRITE_VERSION: string = '922e5773';
 
 export const ICON_SOLID_NAMES: ReadonlySet<string> = new Set<string>([
   'activity-solid',
   'add-solid',
+  'airpod-solid',
+  'airpods-solid',
   'alert-solid',
   'archive-solid',
   'bell-solid',
   'biometric-access-solid',
+  'bluetooth-solid',
+  'boom-box-solid',
   'briefcase-solid',
   'building-solid',
   'calendar-solid',
@@ -23,6 +27,7 @@ export const ICON_SOLID_NAMES: ReadonlySet<string> = new Set<string>([
   'file-box-solid',
   'file-solid',
   'fingerprint-scan-solid',
+  'flash-solid',
   'folder-add-solid',
   'folder-solid',
   'home-solid',
@@ -44,6 +49,7 @@ export const ICON_SOLID_NAMES: ReadonlySet<string> = new Set<string>([
   'pen-solid',
   'police-cap-solid',
   'rocket-solid',
+  'search-solid',
   'send-horizontal-solid',
   'send-solid',
   'settings-solid',

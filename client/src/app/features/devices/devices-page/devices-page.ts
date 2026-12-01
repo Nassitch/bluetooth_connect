@@ -4,12 +4,13 @@ import { ButtonComponent, EmptyStateComponent, SpinnerComponent } from '@crepusc
 
 import { BluetoothService } from '../../../core/bluetooth/bluetooth.service';
 import { PageHeader } from '../../../shared/ui/page-header/page-header';
+import { AirPodsCard } from '../airpods-card/airpods-card';
 import { DeviceCard } from '../device-card/device-card';
 import { DEFAULT_SCAN_REQUEST } from './devices-page.constants';
 
 @Component({
   selector: 'bc-devices-page',
-  imports: [ButtonComponent, DeviceCard, EmptyStateComponent, PageHeader, SpinnerComponent],
+  imports: [AirPodsCard, ButtonComponent, DeviceCard, EmptyStateComponent, PageHeader, SpinnerComponent],
   templateUrl: './devices-page.html',
   styleUrl: './devices-page.css',
 })

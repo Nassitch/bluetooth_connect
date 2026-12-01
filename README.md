@@ -7,6 +7,7 @@ Affiche les caractéristiques des appareils Bluetooth (batterie, classe, service
 | `crates/bluetooth-core` | Scan Bluetooth (BlueZ / WinRT) et base SQLite locale |
 | `crates/bluetooth-app` | Application Tauri 2 |
 | `crates/bluetooth-cli` | Programme en ligne de commande (à venir) |
+| `crates/tauri-plugin-apk-installer` | Module Android qui ouvre l'installeur système pour les mises à jour |
 | `client` | Interface Angular 22 |
 | `packages/shared` | Schémas zod partagés, `@crepuscule/core`, `@crepuscule/ui` |
 
@@ -50,6 +51,59 @@ Sous Windows : installer [Rust](https://rustup.rs) et Node.js 24, puis `npm run 
 | `npm run build:debug` | Version de débogage, plus rapide à compiler |
 
 Chaque système compile sa propre version : lancer `npm run build` sous Windows pour obtenir le `.exe` / `.msi`.
+
+## Mises à jour et publication
+
+Chaque version correspond à un tag Git `vX.Y.Z`. Pousser un tag lance `.github/workflows/release.yml` :
+
+1. compilation de Windows (`.exe`, `.msi`) et Linux (`.AppImage`, `.deb`, `.rpm`) avec signature des fichiers de mise à jour, puis création d'une Release en brouillon contenant `latest.json` ;
+2. compilation de l'APK Android (arm64), signature, puis ajout à la Release et à `latest.json` ;
+3. publication de la Release.
+
+```bash
+git tag v0.2.0
+git push origin v0.2.0
+```
+
+Le numéro de version est lu dans le `package.json` racine (`tauri.conf.json` y renvoie) et le workflow le remplace par celui du tag.
+
+Chaque fichier est aussi publié sous un nom fixe (`scripts/release/assets.sh`), par exemple `bluetooth-connect-windows-x64-setup.exe`. La page `docs/index.html` pointe vers `releases/latest/download/<nom fixe>` : elle s'ouvre directement depuis le disque, sans serveur, et propose toujours la dernière version publiée. Le dossier `docs/` peut aussi être publié tel quel avec GitHub Pages.
+
+L'application lit `https://github.com/Nassitch/bluetooth_connect/releases/latest/download/latest.json` :
+
+- au démarrage, dans la version compilée uniquement : si une version plus récente existe, l'écran d'attente s'affiche pendant le téléchargement et l'installation ;
+- depuis **Réglages → Application → Rechercher des mises à jour**.
+
+| Plateforme | Comportement |
+| --- | --- |
+| Windows | Installation automatique (NSIS, mode passif) puis redémarrage |
+| Linux | Installation automatique de l'`.AppImage` puis redémarrage. Les paquets `.deb` / `.rpm` ne se mettent pas à jour seuls |
+| Android | Téléchargement et vérification de l'APK, puis ouverture de l'installeur Android : l'utilisateur confirme, et autorise une première fois l'installation d'applications |
+
+Chaque fichier est vérifié avec la clé publique de `tauri.conf.json`, y compris la version signée (`requireSignedVersion`).
+
+### Configuration initiale (une seule fois)
+
+```bash
+npx tauri signer generate -w ~/.tauri/bluetooth-connect.key
+sudo apt install -y openjdk-17-jdk-headless
+mkdir -p ~/.android
+keytool -genkeypair -v -keystore ~/.android/bluetooth-connect.jks -keyalg RSA -keysize 4096 -validity 10000 -alias bluetooth-connect
+base64 -w0 ~/.android/bluetooth-connect.jks
+```
+
+Copier la clé publique (`~/.tauri/bluetooth-connect.key.pub`) dans `plugins.updater.pubkey` de `crates/bluetooth-app/tauri.conf.json`, puis créer ces secrets dans **GitHub → Settings → Secrets and variables → Actions** :
+
+| Secret | Contenu |
+| --- | --- |
+| `TAURI_SIGNING_PRIVATE_KEY` | Contenu de `~/.tauri/bluetooth-connect.key` |
+| `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` | Mot de passe choisi pour cette clé |
+| `ANDROID_KEYSTORE_BASE64` | Résultat de `base64 -w0 ~/.android/bluetooth-connect.jks` |
+| `ANDROID_KEYSTORE_PASSWORD` | Mot de passe du keystore |
+| `ANDROID_KEY_ALIAS` | `bluetooth-connect` |
+| `ANDROID_KEY_PASSWORD` | Mot de passe de la clé (identique au keystore par défaut) |
+
+Sauvegarder ces deux clés hors du PC : sans elles, les applications déjà installées ne pourront plus accepter de mise à jour.
 
 ## Version Windows (compilée depuis WSL)
 

@@ -1,4 +1,4 @@
-use crate::apple::{APPLE_COMPANY_ID, AppleProximity};
+use crate::apple::AppleProximity;
 use crate::model::{Advertisement, DeviceInfo, RawScan, ScanOptions};
 
 pub fn assemble(scan: RawScan, options: &ScanOptions) -> Vec<DeviceInfo> {
@@ -24,9 +24,7 @@ pub fn assemble(scan: RawScan, options: &ScanOptions) -> Vec<DeviceInfo> {
 }
 
 fn absorb(devices: &mut Vec<DeviceInfo>, advertisement: Advertisement) {
-    let proximity = advertisement
-        .payload_for(APPLE_COMPANY_ID)
-        .and_then(|payload| AppleProximity::parse(payload, advertisement.rssi));
+    let proximity = AppleProximity::from_advertisement(&advertisement);
     if let Some(candidate) = &proximity
         && let Some(owner) = devices
             .iter_mut()

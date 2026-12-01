@@ -13,7 +13,13 @@ export const appleProximitySchema = z.object({
   left: podStatusSchema,
   right: podStatusSchema,
   case: podStatusSchema,
+  leftInEar: z.boolean(),
+  rightInEar: z.boolean(),
+  lidOpen: z.boolean().nullable(),
+  rssi: z.number().int().nullable(),
 });
+
+export const airPodsStatusSchema = appleProximitySchema.nullable();
 
 export const deviceClassSchema = z.object({
   raw: z.number().int(),
@@ -61,6 +67,7 @@ export const scanRequestSchema = z.object({
 export type Transport = z.infer<typeof transportSchema>;
 export type PodStatus = z.infer<typeof podStatusSchema>;
 export type AppleProximity = z.infer<typeof appleProximitySchema>;
+export type AirPodsStatus = z.infer<typeof airPodsStatusSchema>;
 export type DeviceClass = z.infer<typeof deviceClassSchema>;
 export type DeviceIdentity = z.infer<typeof deviceIdentitySchema>;
 export type BluetoothService = z.infer<typeof serviceSchema>;

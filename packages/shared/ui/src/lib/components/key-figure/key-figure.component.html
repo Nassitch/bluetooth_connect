@@ -5,9 +5,12 @@
   }
 </div>
 <p
-  class="text-4xl font-bold text-center"
+  class="flex items-center justify-center gap-1 text-4xl font-bold text-center"
   [class]="highlighted() ? 'text-(--primary)' : 'text-(--text-primary)'"
 >
+  @if (icon(); as icon) {
+    <ui-icon [iconName]="icon" [size]="'m'" />
+  }
   @if (numericValue(); as numeric) {
     <ui-count-up [value]="numeric.value" />
   } @else {

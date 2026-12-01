@@ -49,6 +49,10 @@ export const AIRPODS_FIXTURE: Device = {
     left: { batteryPercent: 80, charging: false },
     right: { batteryPercent: 90, charging: true },
     case: { batteryPercent: null, charging: false },
+    leftInEar: true,
+    rightInEar: false,
+    lidOpen: true,
+    rssi: -52,
   },
 };
 
@@ -151,5 +155,9 @@ export function createBluetoothServiceMock() {
     updateSetting: vi
       .fn<BluetoothService['updateSetting']>()
       .mockResolvedValue(SETTINGS_FIXTURE),
+    airPods: vi.fn<BluetoothService['airPods']>().mockResolvedValue(AIRPODS_FIXTURE.apple),
+    onAirPodsChange: vi
+      .fn<BluetoothService['onAirPodsChange']>()
+      .mockResolvedValue((): void => undefined),
   };
 }

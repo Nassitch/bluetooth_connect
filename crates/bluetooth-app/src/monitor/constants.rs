@@ -1,0 +1,12 @@
+pub const AIRPODS_EVENT: &str = "airpods-changed";
+pub const WATCH_RETRY_SECONDS: u64 = 5;
+pub const EXPIRY_CHECK_SECONDS: u64 = 2;
+pub const FALLBACK_MODEL_NAME: &str = "AirPods";
+pub const CASE_OPENED_SUFFIX: &str = " · boîtier ouvert";
+pub const LEFT_LABEL: &str = "Gauche";
+pub const RIGHT_LABEL: &str = "Droit";
+pub const CASE_LABEL: &str = "Boîtier";
+pub const PERCENT_SUFFIX: &str = " %";
+pub const UNKNOWN_LEVEL: &str = "—";
+pub const CHARGING_SUFFIX: &str = " ⚡";
+pub const PARTS_SEPARATOR: &str = " · ";

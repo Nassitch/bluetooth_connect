@@ -13,8 +13,8 @@ import { HistoryRequest, KnownDevice, Observation } from '@bluetooth-connect/sha
 import {
   BentoCardComponent,
   EmptyStateComponent,
-  FullDateTimePipe,
   KeyFigureComponent,
+  ShortDatePipe,
   SpinnerComponent,
   Tab,
   TableCellDirective,
@@ -35,9 +35,9 @@ import { HISTORY_LIMIT } from './history-page.constants';
   imports: [
     BentoCardComponent,
     EmptyStateComponent,
-    FullDateTimePipe,
     KeyFigureComponent,
     PageHeader,
+    ShortDatePipe,
     SpinnerComponent,
     TableCellDirective,
     TableComponent,

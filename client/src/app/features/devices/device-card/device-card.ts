@@ -1,5 +1,5 @@
 import { Component, InputSignal, Signal, computed, input } from '@angular/core';
-import { Device, PodStatus } from '@bluetooth-connect/shared';
+import { Device } from '@bluetooth-connect/shared';
 import {
   AccordionComponent,
   AccordionItem,
@@ -13,24 +13,22 @@ import {
 
 import { ROOT_SEGMENT, ROUTE_PATHS } from '../../../app.constants';
 import { HEX_CLASS_WIDTH } from '../../../shared/utils/hex.constants';
+import { BatteryFigure } from '../../../shared/utils/battery-figure.type';
+import { BatteryFigureUtil } from '../../../shared/utils/battery-figure.util';
 import { HexUtil } from '../../../shared/utils/hex.util';
-import { PercentUtil } from '../../../shared/utils/percent.util';
 import {
-  BATTERY_LABEL,
-  CHARGING_INFO,
   CLASS_SEPARATOR,
   DEVICE_STATUS_STYLES,
   FAVORITE_LABEL,
   INSPECT_LABEL,
   LIST_SEPARATOR,
-  POD_LABELS,
   SERVICES_ACCORDION_ID,
   SERVICES_SEPARATOR,
   SIGNAL_SUFFIX,
   TRANSPORT_LABELS,
   UNKNOWN_SERVICE_LABEL,
 } from './device-card.constants';
-import { BatteryFigure, DeviceFact, DeviceStatusStyle } from './device-card.type';
+import { DeviceFact, DeviceStatusStyle } from './device-card.type';
 
 @Component({
   selector: 'bc-device-card',
@@ -77,15 +75,9 @@ export class DeviceCard {
   protected readonly batteries: Signal<BatteryFigure[]> = computed((): BatteryFigure[] => {
     const device: Device = this.device();
     if (device.apple) {
-      return [
-        this.figure(POD_LABELS.left, device.apple.left),
-        this.figure(POD_LABELS.right, device.apple.right),
-        this.figure(POD_LABELS.case, device.apple.case),
-      ];
+      return BatteryFigureUtil.fromApple(device.apple);
     }
-    return device.batteryPercent === null
-      ? []
-      : [this.figure(BATTERY_LABEL, { batteryPercent: device.batteryPercent, charging: false })];
+    return device.batteryPercent === null ? [] : [BatteryFigureUtil.fromLevel(device.batteryPercent)];
   });
 
   protected readonly facts: Signal<DeviceFact[]> = computed((): DeviceFact[] => {
@@ -126,13 +118,4 @@ export class DeviceCard {
       },
     ];
   });
-
-  private figure(label: string, status: PodStatus): BatteryFigure {
-    return {
-      label,
-      value: PercentUtil.format(status.batteryPercent),
-      info: status.charging ? CHARGING_INFO : null,
-      charging: status.charging,
-    };
-  }
 }

@@ -14,6 +14,7 @@ mod types;
 use std::thread;
 use std::time::{Duration, Instant};
 
+pub use self::advertisements::watch;
 pub use self::inspect::inspect;
 
 use self::advertisements::AdvertisementCollector;

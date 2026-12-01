@@ -2,11 +2,14 @@ mod constants;
 mod inspect;
 
 use std::future::Future;
+use std::sync::mpsc::Sender;
 use std::time::Duration;
 
 pub use self::inspect::inspect;
 
-use bluer::{Adapter, AddressType, Device, Modalias, Session};
+use bluer::{
+    Adapter, AdapterEvent, AddressType, Device, DiscoveryFilter, DiscoveryTransport, Modalias, Session,
+};
 use futures::{StreamExt, pin_mut};
 use tokio::time::{Instant, timeout_at};
 
@@ -17,6 +20,10 @@ use crate::{CoreError, CoreResult};
 
 pub fn collect(duration: Duration) -> CoreResult<RawScan> {
     block_on(collect_async(duration))
+}
+
+pub fn watch(sender: Sender<Advertisement>) -> CoreResult<()> {
+    block_on(watch_async(sender))
 }
 
 fn block_on<T>(future: impl Future<Output = CoreResult<T>>) -> CoreResult<T> {
@@ -41,13 +48,37 @@ async fn collect_async(duration: Duration) -> CoreResult<RawScan> {
     let mut scan = RawScan::default();
     for address in adapter.device_addresses().await? {
         let device = adapter.device(address)?;
-        let info = read_device(&device).await?;
-        if let Some(advertisement) = read_advertisement(&device, &info).await? {
+        if let Some(advertisement) = read_advertisement(&device).await? {
             scan.advertisements.push(advertisement);
         }
-        scan.devices.push(info);
+        scan.devices.push(read_device(&device).await?);
     }
     Ok(scan)
+}
+
+async fn watch_async(sender: Sender<Advertisement>) -> CoreResult<()> {
+    let adapter = powered_adapter().await?;
+    adapter
+        .set_discovery_filter(DiscoveryFilter {
+            transport: DiscoveryTransport::Le,
+            duplicate_data: true,
+            ..DiscoveryFilter::default()
+        })
+        .await?;
+    let events = adapter.discover_devices_with_changes().await?;
+    pin_mut!(events);
+    while let Some(event) = events.next().await {
+        let AdapterEvent::DeviceAdded(address) = event else {
+            continue;
+        };
+        let Ok(Some(advertisement)) = read_advertisement(&adapter.device(address)?).await else {
+            continue;
+        };
+        if sender.send(advertisement).is_err() {
+            break;
+        }
+    }
+    Ok(())
 }
 
 async fn discover(adapter: &Adapter, duration: Duration) -> CoreResult<()> {
@@ -77,7 +108,7 @@ async fn read_device(device: &Device) -> CoreResult<DeviceInfo> {
     Ok(info)
 }
 
-async fn read_advertisement(device: &Device, info: &DeviceInfo) -> CoreResult<Option<Advertisement>> {
+async fn read_advertisement(device: &Device) -> CoreResult<Option<Advertisement>> {
     let manufacturer_data: Vec<ManufacturerData> = device
         .manufacturer_data()
         .await?
@@ -85,10 +116,13 @@ async fn read_advertisement(device: &Device, info: &DeviceInfo) -> CoreResult<Op
         .into_iter()
         .map(|(company_id, payload)| ManufacturerData { company_id, payload })
         .collect();
-    Ok((!manufacturer_data.is_empty()).then(|| Advertisement {
-        address: info.address,
-        name: info.name.clone(),
-        rssi: info.rssi,
+    if manufacturer_data.is_empty() {
+        return Ok(None);
+    }
+    Ok(Some(Advertisement {
+        address: BluetoothAddress::from_bytes(device.address().0),
+        name: device.name().await?,
+        rssi: device.rssi().await?,
         manufacturer_data,
     }))
 }

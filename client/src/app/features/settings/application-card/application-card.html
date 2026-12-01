@@ -1,0 +1,15 @@
+<ui-bento-card [title]="labels.title">
+  <div class="flex flex-wrap items-center justify-between gap-6">
+    <div class="flex flex-col gap-1">
+      <p class="text-sm font-medium text-(--text-primary)">{{ labels.version }} : {{ updater.versionLabel() }}</p>
+      <p class="text-xs text-(--text-secondary)">{{ labels.description }}</p>
+    </div>
+    <ui-button
+      [label]="labels.checkUpdate"
+      [color]="'secondary'"
+      [icon]="{ name: 'refresh' }"
+      [loading]="checking()"
+      (click)="checkForUpdate()"
+    />
+  </div>
+</ui-bento-card>

@@ -1,0 +1,6 @@
+WINDOWS_SETUP_NAME="bluetooth-connect-windows-x64-setup.exe"
+WINDOWS_MSI_NAME="bluetooth-connect-windows-x64.msi"
+LINUX_APPIMAGE_NAME="bluetooth-connect-linux-x86_64.AppImage"
+LINUX_DEB_NAME="bluetooth-connect-linux-amd64.deb"
+LINUX_RPM_NAME="bluetooth-connect-linux-x86_64.rpm"
+ANDROID_APK_NAME="bluetooth-connect-android-arm64.apk"
