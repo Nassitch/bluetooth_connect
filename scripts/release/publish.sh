@@ -38,7 +38,7 @@ done
 
 if gh release view "$TAG" > /dev/null 2>&1; then
   gh release upload "$TAG" "${files[@]}" --clobber
-  gh release edit "$TAG" --draft=false
+  gh release edit "$TAG" --draft=false --prerelease=false
   gh release edit "$TAG" --latest
 else
   gh release create "$TAG" "${files[@]}" --title "Bluetooth Connect $TAG" --generate-notes --latest
