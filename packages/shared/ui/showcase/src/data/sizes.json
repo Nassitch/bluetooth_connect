@@ -1,0 +1,27 @@
+[
+  {
+    "id": 1,
+    "class": "xs",
+    "name": "xs"
+  },
+  {
+    "id": 2,
+    "class": "base",
+    "name": "s"
+  },
+  {
+    "id": 3,
+    "class": "xl",
+    "name": "m"
+  },
+  {
+    "id": 4,
+    "class": "3xl",
+    "name": "l"
+  },
+  {
+    "id": 5,
+    "class": "4xl",
+    "name": "xl"
+  }
+]

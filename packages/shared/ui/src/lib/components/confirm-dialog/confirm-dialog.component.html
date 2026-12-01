@@ -1,0 +1,42 @@
+@if (isVisible()) {
+  <div
+    class="dialog-overlay fixed inset-0 z-50 flex items-center justify-center bg-(--black)/70 backdrop-blur-sm"
+    animate.leave="closing"
+    (click)="onBackdropClick($event)"
+    (keydown.escape)="onEscapeKey()"
+  >
+    <div
+      class="dialog-container bg-(--background-light) rounded-(--round-s) shadow-xl max-w-md w-full px-8 py-6 mx-4 outline-none"
+      role="alertdialog"
+      aria-modal="true"
+      tabindex="-1"
+      [attr.aria-labelledby]="titleId"
+      [attr.aria-describedby]="messageId"
+    >
+      <div class="mb-4">
+        <h3 [id]="titleId" class="text-lg font-semibold text-(--text-primary)">
+          {{ title() }}
+        </h3>
+      </div>
+
+      <div class="mb-8">
+        <p [id]="messageId" class="text-(--text-secondary)">
+          {{ message() }}
+        </p>
+        <ng-content />
+      </div>
+
+      <div class="flex justify-end gap-3">
+        <ui-button [label]="labels.common.no" [color]="'secondary-dark'" [size]="'m'" (click)="handleNo()" />
+        <ui-button
+          [label]="labels.common.yes"
+          [color]="delete() ? 'danger' : 'primary'"
+          [iconOnly]="false"
+          [disabled]="confirmDisabled()"
+          [size]="'m'"
+          (click)="handleConfirm()"
+        />
+      </div>
+    </div>
+  </div>
+}

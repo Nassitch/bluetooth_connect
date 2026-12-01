@@ -1,0 +1,45 @@
+<div class="textarea-group">
+  <label
+    class="textarea-label text-(--text-primary)"
+    [class.bg-dark]="darkTheme()"
+    [for]="ids.fieldId()"
+  >
+    {{ label() }}{{ required() ? ' *' : '' }}
+    @if (tooltip(); as text) {
+      <ui-info-tooltip [text]="text" [size]="'xs'" />
+    }
+  </label>
+  <div class="relative">
+    <textarea
+      #textarea
+      [id]="ids.fieldId()"
+      [attr.aria-invalid]="hasError()"
+      [attr.aria-describedby]="hasError() ? ids.errorId() : null"
+      class="textarea"
+      [class.bg-dark]="darkTheme()"
+      [class.with-counter]="maxLength()"
+      [class.auto-resize]="autoResize()"
+      [class.field-sizing-content]="autoResize()"
+      [class]="inputClasses()"
+      [placeholder]="placeholder()"
+      [value]="value()"
+      [rows]="rows()"
+      [attr.maxlength]="maxLength()"
+      [class.disabled]="disable() || disabled()"
+      [disabled]="disable() || disabled()"
+      (input)="onInput($event)"
+      (blur)="onBlur()"
+    ></textarea>
+    @if (maxLength()) {
+      <div class="absolute bottom-2 right-5 text-xs text-(--text-tertiary) pointer-events-none">
+        <span
+          [class.text-(--danger)]="remainingCharacters()! < 0"
+          [class.text-(--warning)]="remainingCharacters()! >= 0 && remainingCharacters()! < 20"
+        >
+          {{ characterCount() }} / {{ maxLength() }}
+        </span>
+      </div>
+    }
+  </div>
+  <ui-field-error [id]="ids.errorId()" [control]="control()" />
+</div>

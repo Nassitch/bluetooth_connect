@@ -1,0 +1,40 @@
+<ng-template #action>
+  @if (button(); as button) {
+    <ui-button
+      class="ml-auto self-start shrink-0"
+      [label]="button.label"
+      [icon]="button.icon"
+      [color]="button.color ?? 'primary'"
+      [iconOnly]="button.iconOnly ?? false"
+      [ariaLabel]="button.ariaLabel"
+      [disabled]="button.disabled ?? false"
+      (click)="buttonClicked.emit()"
+    />
+  } @else if (options().length) {
+    <ui-dropdown
+      class="ml-auto self-start shrink-0"
+      [options]="options()"
+      [compact]="true"
+      (optionSelected)="optionSelected.emit($event)"
+    />
+  }
+</ng-template>
+
+@if (title()) {
+  <div class="flex items-start justify-between gap-2">
+    <h3 class="text-base font-semibold text-(--text-primary)" [class.mb-4]="size() === 'l'">
+      {{ title() }}
+    </h3>
+    <ng-container [ngTemplateOutlet]="action" />
+  </div>
+}
+
+<div class="flex gap-2 flex-1 min-h-0">
+  <div class="flex flex-col flex-1 min-w-0 min-h-0" [class.gap-4]="table()">
+    <ng-content />
+  </div>
+
+  @if (!title()) {
+    <ng-container [ngTemplateOutlet]="action" />
+  }
+</div>

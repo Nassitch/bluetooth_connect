@@ -1,0 +1,13 @@
+<span class="flex flex-col justify-center items-center text-center">
+  <span
+    class="relative inline-block align-[-0.125em] rounded-full bg-conic from-transparent from-5% to-current mask-[radial-gradient(farthest-side,transparent_75%,#000_77%)] animate-[spin_800ms_linear_infinite] transition-opacity duration-300 ease-out starting:opacity-0 motion-reduce:animate-[spin_1600ms_linear_infinite]! after:absolute after:top-0 after:left-[44%] after:size-[12%] after:rounded-full after:bg-current"
+    role="status"
+    [class]="currentSize() + currentColor()"
+  ></span>
+  @if (loadUserInfo()) {
+    <p class="mt-4 text-(--text-secondary) font-medium">{{ labels.common.loadingData }}</p>
+  }
+  @if (loadText()) {
+    <p class="mt-1 text-sm text-(--text-tertiary)">{{ labels.common.loading }}</p>
+  }
+</span>

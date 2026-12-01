@@ -1,0 +1,38 @@
+<ui-bento-card class="h-full" [title]="title()">
+  <div class="flex flex-col gap-6">
+    @if (!record().name) {
+      <div class="flex flex-wrap gap-2">
+        <ui-badge [text]="unidentifiedLabel" [variant]="'warning'" />
+      </div>
+    }
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      @for (fact of facts(); track fact.label) {
+        <ui-info-field [label]="fact.label" [value]="fact.value" />
+      }
+    </div>
+
+    @if (record().attributes.length) {
+      <div class="overflow-x-auto">
+        <ui-table>
+          <tr table-header>
+            <th uiTableHeaderCell>ID</th>
+            <th uiTableHeaderCell>Attribut</th>
+            <th uiTableHeaderCell>Valeur</th>
+            <th uiTableHeaderCell>Brut</th>
+          </tr>
+          @for (attribute of record().attributes; track attribute.id) {
+            <tr table-body>
+              <td uiTableCell><span [class]="monospaceClass">{{ formatHex(attribute.id) }}</span></td>
+              <td uiTableCell>{{ attribute.name ?? unknownValue }}</td>
+              <td uiTableCell><span [class]="monospaceClass">{{ attribute.decoded ?? unknownValue }}</span></td>
+              <td uiTableCell><span [class]="monospaceClass">{{ attribute.raw }}</span></td>
+            </tr>
+          }
+        </ui-table>
+      </div>
+    } @else {
+      <p class="text-xs text-(--text-secondary)">{{ noAttributesMessage }}</p>
+    }
+  </div>
+</ui-bento-card>

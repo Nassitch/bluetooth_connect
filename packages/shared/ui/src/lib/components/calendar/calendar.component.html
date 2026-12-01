@@ -1,0 +1,114 @@
+@if (label()) {
+  <label class="mb-1.5 block text-sm font-medium text-(--text-primary)" [for]="ids.fieldId()">
+    {{ label() }}{{ required() ? ' *' : '' }}
+  </label>
+}
+<div class="relative w-full" #calendarWrapper>
+  <input
+    type="text"
+    inputmode="numeric"
+    autocomplete="off"
+    [id]="ids.fieldId()"
+    [class]="inputClasses"
+    [attr.aria-label]="label() ? null : placeholder()"
+    [attr.aria-invalid]="hasError()"
+    [attr.aria-describedby]="hasError() ? ids.errorId() : null"
+    [maxLength]="inputMaxLength"
+    [placeholder]="placeholder()"
+    [value]="inputText()"
+    [disabled]="disable || disabled()"
+    (input)="onInput($event)"
+    (blur)="onBlur()"
+  />
+  <button
+    type="button"
+    class="absolute inset-y-0 right-0 flex cursor-pointer items-center px-2.5 disabled:cursor-not-allowed disabled:opacity-50"
+    [disabled]="disable || disabled()"
+    (click)="show(); $event.stopPropagation()"
+    [attr.aria-label]="labels.calendar.open"
+  >
+    <ui-icon
+      class="pointer-events-none shrink-0"
+      [iconName]="'calendar'"
+      [size]="'xs'"
+      [color]="'var(--text-secondary)'"
+    />
+  </button>
+</div>
+<ui-field-error [id]="ids.errorId()" [control]="control()" />
+
+@if (isVisible()) {
+  <div
+    class="fixed z-50 w-72 animate-[slide-in-down_0.2s_ease] rounded-(--round-s) border border-(--glace-light) background-opacity p-4 shadow-lg"
+    [style.top.px]="popoverPosition().top"
+    [style.left.px]="popoverPosition().left"
+    (click)="$event.stopPropagation()"
+  >
+    <div class="flex min-h-9 items-center justify-between mb-6 gap-2">
+      @if (view() === 'days') {
+        <ui-button
+          [label]="labels.calendar.previousMonth"
+          [color]="'secondary-dark'"
+          [icon]="{ name: 'chevron-left' }"
+          [iconOnly]="true"
+          [rounded]="true"
+          [disabled]="!hasPreviousMonth()"
+          (click)="shiftMonth(-1)"
+        />
+      }
+
+      @if (canZoomOut()) {
+        <button
+          type="button"
+          class="mx-auto flex cursor-pointer items-center gap-1 rounded-(--round-xxs) px-2 py-1 text-sm font-medium text-(--text-secondary) capitalize transition-colors hover:bg-(--glace-light)"
+          (click)="zoomOut()"
+        >
+          {{ title() }}
+          <ui-icon [iconName]="'chevron-down'" [size]="'xs'" [color]="'var(--text-secondary)'" />
+        </button>
+      } @else {
+        <p class="mx-auto px-2 py-1 text-sm font-medium text-(--text-secondary)">{{ title() }}</p>
+      }
+
+      @if (view() === 'days') {
+        <ui-button
+          [label]="labels.calendar.nextMonth"
+          [color]="'secondary-dark'"
+          [icon]="{ name: 'chevron-right' }"
+          [iconOnly]="true"
+          [rounded]="true"
+          [disabled]="!hasNextMonth()"
+          (click)="shiftMonth(1)"
+        />
+      }
+    </div>
+
+    @if (view() === 'days') {
+      <div
+        class="mb-2 grid grid-cols-7 gap-1 text-center text-xs font-medium text-(--text-secondary)/60"
+      >
+        @for (day of weekDays; track $index) {
+          <span>{{ day }}</span>
+        }
+      </div>
+    }
+
+    <div #grid [class]="gridClasses[view()]" [attr.aria-label]="title()">
+      @for (cell of cells(); track cell.value) {
+        <button
+          type="button"
+          [class]="cellClasses[view()] + ' ' + cellStateClasses[cell.state]"
+          [disabled]="cell.isDisabled"
+          [attr.data-value]="cell.value"
+          [attr.aria-pressed]="cell.state === 'selected'"
+          [attr.aria-current]="cell.isCurrent ? 'date' : null"
+          (click)="select(cell)"
+        >
+          {{ cell.label }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="fixed inset-0 z-40" (click)="hide()" (keydown.escape)="hide()" tabindex="0"></div>
+}

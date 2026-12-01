@@ -1,0 +1,31 @@
+<div
+  class="flex flex-col gap-1 animate-in slide-in-from-bottom-2 duration-300"
+  [class]="alignmentClass()"
+>
+  @if (!isOwner()) {
+    <p class="pl-8 text-xs font-medium text-(--text-secondary)">{{ firstName() }}</p>
+  }
+
+  <div class="flex items-end gap-2 max-w-[80%]" [class.flex-row-reverse]="isOwner()">
+    <ui-avatar class="shrink-0" [firstName]="firstName()" [size]="'xs'" />
+
+    <div
+      class="flex flex-col gap-2 min-w-0 px-3.5 py-2 rounded-(--round-xs)"
+      [class]="bubbleClass()"
+    >
+      @if (content()) {
+        <p class="text-sm leading-relaxed whitespace-pre-wrap break-words">{{ content() }}</p>
+      }
+
+      @if (attachment(); as attachment) {
+        <ui-attachment [file]="attachment" [variant]="'inline'" />
+      }
+    </div>
+  </div>
+
+  @if (createdAt()) {
+    <p class="text-xs text-(--text-secondary)" [class]="insetClass()">
+      {{ createdAt() | fullDateTime }}
+    </p>
+  }
+</div>

@@ -1,0 +1,16 @@
+<div class="rounded-3xl bg-(--background-light) border border-(--primary)">
+  <ng-content />
+</div>
+<svg
+  class="speech-bubble-tail pointer-events-none absolute translate-x-(--speech-bubble-tail-shift) w-9 h-5.5 overflow-visible fill-(--background-light) stroke-(--primary)"
+  [class]="placement().tail"
+  viewBox="0 0 36 22"
+  aria-hidden="true"
+>
+  <path
+    d="M4 22 C14 19 24 13 28 1 C28 10 27 17 22 22"
+    stroke-width="1"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

@@ -1,0 +1,22 @@
+<span class="sr-only">{{ label() }}</span>
+<span aria-hidden="true">
+  @if (parts(); as parts) {
+    @for (part of parts; track $index) {
+      @if (!part.hidden) {
+        @if (part.roll; as roll) {
+          <span class="inline-block h-[1lh] overflow-hidden align-bottom">
+            <span class="block" [style.transform]="'translateY(' + roll.translate + '%)'">
+              @for (digit of rollDigits; track $index) {
+                <span class="block" [class.invisible]="$first && roll.blankZero">{{ digit }}</span>
+              }
+            </span>
+          </span>
+        } @else {
+          <span>{{ part.text }}</span>
+        }
+      }
+    }
+  } @else {
+    {{ label() }}
+  }
+</span>

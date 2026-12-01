@@ -1,0 +1,16 @@
+<div class="flex items-center justify-center gap-1">
+  <p class="text-xs text-(--text-secondary) text-center">{{ label() }}</p>
+  @if (info(); as info) {
+    <ui-info-tooltip [text]="info" [size]="'xs'" />
+  }
+</div>
+<p
+  class="text-4xl font-bold text-center"
+  [class]="highlighted() ? 'text-(--primary)' : 'text-(--text-primary)'"
+>
+  @if (numericValue(); as numeric) {
+    <ui-count-up [value]="numeric.value" />
+  } @else {
+    {{ value() }}
+  }
+</p>

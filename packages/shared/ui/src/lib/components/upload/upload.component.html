@@ -1,0 +1,38 @@
+<div class="flex flex-col gap-3">
+  <ui-file-dropzone
+    [profiles]="profiles()"
+    [variant]="variant()"
+    [label]="label()"
+    [hint]="hint()"
+    [buttonColor]="buttonColor()"
+    [disabled]="disabled() || isFull()"
+    [loading]="uploading()"
+    [progress]="overallProgress()"
+    [multiple]="maxCount() !== 1"
+    (filesSelected)="onFilesSelected($event)"
+  />
+
+  <div [class]="gallery() ? 'flex flex-wrap gap-3' : 'contents'">
+    @for (item of items(); track item.id; let index = $index) {
+      @let progress = progressById().get(item.id);
+      <ui-attachment
+        [file]="item"
+        [siblings]="items()"
+        [disabled]="disabled() || uploading()"
+        [previewLoader]="deferred() || progress ? localPreviewLoader : null"
+        (remove)="removeItem(item.id)"
+      >
+        @if (progress) {
+          @let status = statusByPhase[progress.phase];
+          <ui-badge class="upload-status" [text]="status.label" [variant]="status.variant" />
+        } @else if (itemTemplate(); as template) {
+          <ng-container *ngTemplateOutlet="template; context: { $implicit: item, index }" />
+        }
+      </ui-attachment>
+    } @empty {
+      @if (emptyLabel()) {
+        <p class="w-full py-2 text-center text-xs text-(--text-secondary)">{{ emptyLabel() }}</p>
+      }
+    }
+  </div>
+</div>

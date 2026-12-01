@@ -1,0 +1,47 @@
+<div class="w-full">
+  <div class="border-b border-(--background-light)">
+    <div
+      role="tablist"
+      class="flex gap-2 overflow-x-auto scrollbar-thin"
+      [attr.aria-label]="labels.common.tabs"
+      (keydown)="onKeydown($event)"
+    >
+      @for (tab of tabs(); track tab.id) {
+        <button
+          #tabButton
+          type="button"
+          role="tab"
+          [id]="baseId + '-tab-' + $index"
+          [attr.aria-selected]="tab.id === activeId()"
+          [attr.aria-controls]="panelId"
+          [attr.tabindex]="tab.id === tabStopId() ? 0 : -1"
+          [disabled]="tab.disabled"
+          [class]="
+            tabClasses +
+            ' ' +
+            (tab.id === activeId() ? activeClasses : idleClasses) +
+            ' ' +
+            (tab.disabled ? disabledClasses : enabledClasses)
+          "
+          (click)="selectTab(tab.id, tab.disabled)"
+        >
+          <span class="flex items-center gap-2">
+            @if (tab.icon) {
+              <ui-icon [iconName]="tab.icon" [size]="'xs'" />
+            }
+            <span>{{ tab.label }}</span>
+          </span>
+        </button>
+      }
+    </div>
+  </div>
+
+  <div
+    class="mt-4"
+    role="tabpanel"
+    [id]="panelId"
+    [attr.aria-labelledby]="activeIndex() >= 0 ? baseId + '-tab-' + activeIndex() : null"
+  >
+    <ng-content />
+  </div>
+</div>

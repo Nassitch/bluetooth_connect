@@ -1,0 +1,12 @@
+[
+  {
+    "label": "Option 1",
+    "value": "opt1",
+    "disabled": true
+  },
+  {
+    "label": "Option 2",
+    "value": "opt2",
+    "disabled": true
+  }
+]

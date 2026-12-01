@@ -1,0 +1,32 @@
+<div class="flex h-56 items-stretch gap-3" role="img" [attr.aria-label]="ariaLabel()">
+  @for (group of views(); track group.key) {
+    <div class="flex flex-1 flex-col items-center gap-2" aria-hidden="true">
+      <div class="flex w-full flex-1 items-end justify-center gap-1">
+        @for (bar of group.bars; track bar.key) {
+          <div class="flex h-full max-w-8 flex-1 flex-col items-center justify-end gap-1">
+            <span class="text-sm font-bold text-(--text-primary)">{{ bar.value }}</span>
+            <span
+              class="w-full rounded-t-(--round-xxs) transition-[height] duration-700"
+              [class]="toneClasses[bar.tone].fill"
+              [style.height.%]="bar.percent"
+            ></span>
+          </div>
+        }
+      </div>
+      <span class="text-sm text-(--text-secondary) first-letter:uppercase">{{ group.label }}</span>
+    </div>
+  }
+</div>
+
+<ul class="flex flex-wrap gap-x-6 gap-y-2">
+  @for (serie of series(); track serie.key) {
+    <li class="flex items-center gap-2 text-base text-(--text-primary)">
+      <span
+        aria-hidden="true"
+        class="size-4 shrink-0 rounded-full"
+        [class]="toneClasses[serie.tone].fill"
+      ></span>
+      {{ serie.label }}
+    </li>
+  }
+</ul>

@@ -1,0 +1,56 @@
+<div class="flex flex-col w-full gap-4" [uiReveal]="staggered()">
+  @for (item of items(); track item.id) {
+    <div
+      class="rounded-(--round-xs) overflow-hidden bg-(--background-light) transition-all"
+      [class.opacity-50]="item.disabled"
+      [uiRevealItem]="$index"
+    >
+      <h3>
+        <button
+          type="button"
+          [id]="'accordion-trigger-' + item.id"
+          (click)="toggleItem(item.id, item.disabled)"
+          [disabled]="item.disabled"
+          [attr.aria-expanded]="isExpanded(item.id)"
+          [attr.aria-controls]="'accordion-panel-' + item.id"
+          class="w-full px-4 py-3 flex items-center justify-between text-left hover:opacity-75 transition-colors"
+          [class.cursor-not-allowed]="item.disabled"
+          [class.cursor-pointer]="!item.disabled"
+        >
+          <span class="flex items-center gap-3">
+            @if (item.icon) {
+              <i [class]="item.icon + ' text-(--text-primary)'"></i>
+            }
+            <span class="font-medium text-(--text-primary)">{{ item.title }}</span>
+          </span>
+          <ui-icon
+            [iconName]="'chevron-down'"
+            [size]="'m'"
+            [color]="'var(--text-primary)'"
+            class="transition-transform duration-300"
+            [class.rotate-180]="isExpanded(item.id)"
+          />
+        </button>
+      </h3>
+
+      <div
+        [id]="'accordion-panel-' + item.id"
+        role="region"
+        [attr.aria-labelledby]="'accordion-trigger-' + item.id"
+        [inert]="!isExpanded(item.id)"
+        class="grid transition-[grid-template-rows] duration-300 ease-in-out"
+        [class.grid-rows-[1fr]]="isExpanded(item.id)"
+        [class.grid-rows-[0fr]]="!isExpanded(item.id)"
+      >
+        <div class="overflow-hidden min-h-0">
+          <div class="px-4 py-3 border-t border-(--text-secondary)/30">
+            @if (item.content) {
+              <p class="text-sm text-(--text-secondary)">{{ item.content }}</p>
+            }
+            <ng-content [select]="'[accordion-content-' + item.id + ']'"></ng-content>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

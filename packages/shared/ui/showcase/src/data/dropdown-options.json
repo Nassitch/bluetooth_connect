@@ -1,0 +1,17 @@
+[
+  {
+    "label": "Modifier",
+    "value": "edit",
+    "icon": "edit"
+  },
+  {
+    "label": "Supprimer",
+    "value": "delete",
+    "icon": "delete"
+  },
+  {
+    "label": "Partager",
+    "value": "share",
+    "icon": "share"
+  }
+]

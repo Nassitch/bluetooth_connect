@@ -1,0 +1,101 @@
+:root {
+  /* Base. */
+  --primary: #006ff5;
+  --primary-light: #006ff533;
+  --secondary: var(--gray-200);
+  /*--accent: #a21caf;*/
+  --accent: #ffc82c;
+  /*--accent: #b2c66b;*/
+  --background: var(--gray-100);
+  --background-light: var(--white);
+  --black: #000;
+  --black-light: #18181b;
+  --white: #fff;
+
+  --success: #016630;
+  --success-light: #dcfce7;
+  --info: #1447e6;
+  --info-light: #dbeafeff;
+  --warning: #a65f00;
+  --warning-light: #fef9c2;
+  --danger: #c10007;
+  --danger-light: #ffe2e2;
+
+  /* Text colors. */
+  --primary-text: var(--primary);
+  --text-primary: var(--black);
+  --text-secondary: var(--gray-600);
+  --text-tertiary: #ffffffbf;
+  --text-link: var(--primary);
+  --text-inverse: var(--white);
+
+  /* Other colors. */
+  --gray-100: #f3f4f6;
+  --gray-200: #eeeeee;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --red-300: #eb4335;
+  --green-300: #80bc06;
+  --yellow-300: #feba08;
+  --green-650: oklch(62.7% 0.194 149.214);
+  --blue-650: oklch(54.6% 0.245 262.881);
+  --yellow-650: oklch(68.1% 0.162 75.834);
+  --red-650: oklch(57.7% 0.245 27.325);
+  --purple-650: oklch(51.1% 0.262 276.966);
+  --gray-glace-dark: oklab(1 0 0/15%);
+  --gray-glace-light: #f9f9f9;
+  --glace-light: #e5e5e5;
+
+  /* Size. */
+  --round-xxs: 0.625rem;
+  --round-xs: 1.25rem;
+  --round-s: 1.875rem;
+  --round-m: 2.5rem;
+  --spacing: 0.25rem;
+}
+
+[data-theme='dark'] {
+  /* Base. */
+  --primary: #006ff5;
+  --primary-light: #006ff533;
+  --accent: #ffc82c;
+  --background: var(--black);
+  --background-light: var(--black-light);
+  --secondary: var(--black);
+  --white: #fff;
+  --black-light: #18181b;
+  --black: #000;
+  --success: #05df72;
+  --success-light: #032e15;
+  --info: #51a2ff;
+  --info-light: #162456;
+  --warning: #fdc700;
+  --warning-light: #432004;
+  --danger: #ff6467;
+  --danger-light: #460809;
+
+  /* Text colors. */
+  --primary-text: #2bb38f;
+  --text-primary: var(--white);
+  --text-secondary: var(--gray-600);
+  --text-tertiary: var(--gray-500);
+  --text-link: var(--primary);
+  --text-inverse: var(--black);
+
+  /* Other colors. */
+  --gray-100: #2d3748;
+  --gray-200: #4a5568;
+  --gray-500: #cbd5e0;
+  --gray-600: #e2e8f0;
+  --red-300: #eb4335;
+  --green-300: #80bc06;
+  --yellow-300: #feba08;
+  --green-650: oklch(72.7% 0.154 149.214);
+  --blue-650: oklch(64.6% 0.205 262.881);
+  --yellow-650: oklch(78.1% 0.132 75.834);
+  --red-650: oklch(67.7% 0.205 27.325);
+  --purple-650: oklch(61.1% 0.222 276.966);
+  --gray-glace-dark: oklab(0 0 0/95%);
+  --gray-glace-light: #1f1f1f;
+  --glace-light: #3a3a3a;
+}

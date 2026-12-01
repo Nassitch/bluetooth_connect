@@ -1,0 +1,24 @@
+@if (chips().length) {
+  <ul class="flex flex-wrap items-center gap-2" [attr.aria-label]="labels.filter.active">
+    @for (chip of chips(); track chip.id) {
+      <li class="max-w-full">
+        <ui-badge
+          [text]="chip.label + ' : ' + chip.value"
+          [variant]="'auto'"
+          [removable]="true"
+          [removeLabel]="'Retirer le filtre ' + chip.label"
+          (removed)="removed.emit(chip.id)"
+        />
+      </li>
+    }
+    <li>
+      <button
+        type="button"
+        class="cursor-pointer px-2 text-sm font-medium text-(--primary-text) hover:underline"
+        (click)="resetAll.emit()"
+      >
+        {{ labels.common.clearAll }}
+      </button>
+    </li>
+  </ul>
+}

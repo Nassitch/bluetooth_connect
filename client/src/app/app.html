@@ -1,0 +1,18 @@
+<header class="sticky top-0 z-10 bg-(--background)">
+  <div class="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 pt-4 md:px-8">
+    <div class="flex items-center gap-3">
+      <img class="rounded-(--round-xs)" src="logo.png" alt="" width="32" height="32" />
+      <p class="text-lg font-bold text-(--text-primary)">{{ title }}</p>
+    </div>
+    <ui-theme-toggle />
+  </div>
+  <nav class="mx-auto w-full max-w-6xl px-4 md:px-8" aria-label="Navigation principale">
+    <ui-tabs [tabs]="tabs" [activeTabId]="activeTab()" (tabChange)="navigate($event)" />
+  </nav>
+</header>
+
+<main>
+  <router-outlet />
+</main>
+
+<ui-toast />

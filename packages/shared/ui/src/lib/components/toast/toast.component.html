@@ -1,0 +1,40 @@
+<div class="toast-container">
+  @for (region of regions(); track region.role) {
+    <div [attr.role]="region.role" [attr.aria-live]="region.live">
+      @for (toast of region.toasts; track toast.id) {
+        <div
+          class="toast flex items-center gap-3 transition duration-300 ease-in-out starting:-translate-y-full starting:opacity-0"
+          [class]="toast.type"
+          animate.leave="-translate-y-full opacity-0"
+          (mouseenter)="toastService.pause(toast.id)"
+          (mouseleave)="onMouseLeave($event, toast.id)"
+          (focusin)="toastService.pause(toast.id)"
+          (focusout)="onFocusOut($event, toast.id)"
+        >
+          <ui-icon class="shrink-0" [iconName]="toastIcons[toast.type]" [size]="'m'" />
+          @if (toast.html) {
+            <p class="min-w-0 flex-1" [innerHTML]="toast.message"></p>
+          } @else {
+            <p class="min-w-0 flex-1">
+              @for (segment of toast.segments; track $index) {
+                @if (segment.strong) {
+                  <strong>{{ segment.text }}</strong>
+                } @else {
+                  {{ segment.text }}
+                }
+              }
+            </p>
+          }
+          <button
+            type="button"
+            class="flex shrink-0 cursor-pointer rounded-full outline-none focus-visible:outline-2 focus-visible:outline-current"
+            [attr.aria-label]="labels.common.close"
+            (click)="toastService.dismiss(toast.id)"
+          >
+            <ui-icon [iconName]="'cancel'" [size]="'xs'" />
+          </button>
+        </div>
+      }
+    </div>
+  }
+</div>

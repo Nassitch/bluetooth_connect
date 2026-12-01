@@ -1,0 +1,15 @@
+<div class="flex flex-col items-center justify-center py-12 px-4 text-center">
+  <div class="w-24 h-24 rounded-full bg-(--background-light) flex items-center justify-center mb-4">
+    <ui-icon [iconName]="'search'" [size]="'xxl'" [color]="'var(--text-secondary)'" />
+  </div>
+
+  <h3 class="text-lg font-semibold text-(--text-secondary) mb-2">{{ title() }}</h3>
+
+  <p class="text-sm text-(--text-secondary) max-w-md mb-6">{{ description() }}</p>
+
+  @if (buttonText()) {
+    <ui-button [label]="buttonText()" [next]="buttonNext()" (click)="onButtonClick()" />
+  }
+
+  <ng-content></ng-content>
+</div>

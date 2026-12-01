@@ -1,0 +1,155 @@
+<div class="w-full bg-(--background-light) rounded-(--round-xs) shadow-sm">
+  <div class="flex items-center justify-around py-4 px-4">
+    @if (config().searchable) {
+      <div class="form">
+        <ui-input
+          [label]="''"
+          [placeholder]="labels.common.searchPlaceholder"
+          [type]="'search'"
+          [formControl]="searchControl"
+          [control]="searchControl"
+        />
+      </div>
+    }
+
+    <div class="flex items-center gap-2">
+      @if (config().exportable && filteredData().length > 0) {
+        <ui-button
+          [label]="'CSV'"
+          [color]="'danger'"
+          [size]="'m'"
+          [icon]="{ name: 'download', color: 'var(--danger)' }"
+          (click)="exportToCSV()"
+        />
+        <ui-button
+          [label]="'Excel'"
+          [color]="'success'"
+          [size]="'m'"
+          [icon]="{ name: 'download', color: 'var(--success)' }"
+          (click)="exportToExcel()"
+        />
+      }
+    </div>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full">
+      <thead class="bg-(--background)">
+        <tr>
+          @if (config().selectable) {
+            <th class="px-4 py-3 text-left w-12">
+              <ui-check-box
+                [ariaLabel]="labels.common.selectAll"
+                [checked]="allSelected()"
+                [indeterminate]="someSelected()"
+                (checkedChange)="toggleAllSelection()"
+              />
+            </th>
+          }
+
+          @for (column of columns(); track column.key) {
+            <th
+              [attr.aria-sort]="column.sortable ? ariaSorts().get(column.key) : null"
+              [style.width]="column.width"
+              [class]="
+                'px-4 py-3 text-' +
+                (column.align || 'left') +
+                ' text-sm font-semibold text-(--text-primary)'
+              "
+            >
+              <div class="flex items-center gap-2">
+                <span>{{ column.label }}</span>
+
+                @if (column.sortable) {
+                  <button
+                    type="button"
+                    (click)="toggleSort(column.key)"
+                    class="p-1 hover:opacity-75 rounded transition-colors outline-none focus-visible:outline-2 focus-visible:outline-(--primary)"
+                    [attr.aria-label]="labels.common.sortBy(column.label)"
+                  >
+                    @if (sort()?.column === column.key) {
+                      @if (sort()?.direction === 'asc') {
+                        <ui-icon
+                          [iconName]="'chevron-up'"
+                          [size]="'xs'"
+                          [color]="'var(--text-secondary)'"
+                        />
+                      } @else {
+                        <ui-icon
+                          [iconName]="'chevron-down'"
+                          [size]="'xs'"
+                          [color]="'var(--text-secondary)'"
+                        />
+                      }
+                    } @else {
+                      <ui-icon
+                        [iconName]="'chevron-up'"
+                        [size]="'xs'"
+                        [color]="'var(--text-secondary)'"
+                      />
+                    }
+                  </button>
+                }
+              </div>
+
+              @if (column.filterable) {
+                <ui-input
+                  [label]="''"
+                  [placeholder]="labels.common.filterPlaceholder"
+                  [type]="'search'"
+                  [formControl]="searchControl"
+                  [control]="searchControl"
+                  (input)="onFilter(column.key, $any($event.target).value)"
+                />
+              }
+            </th>
+          }
+        </tr>
+      </thead>
+
+      <tbody>
+        @if (paginatedData().length === 0) {
+          <tr>
+            <td
+              [attr.colspan]="columns().length + (config().selectable ? 1 : 0)"
+              class="px-4 py-8 text-center text-(--text-secondary)"
+            >
+              {{ labels.common.noDataAvailable }}
+            </td>
+          </tr>
+        }
+
+        @for (view of rows(); track trackBy()(view.row)) {
+          <tr class="border-b border-(--background) hover:bg-(--background) transition-colors">
+            @if (config().selectable) {
+              <td class="px-4 py-3">
+                <ui-check-box
+                  [ariaLabel]="labels.common.selectRow"
+                  [checked]="selectedSet().has(view.row)"
+                  (checkedChange)="toggleRowSelection(view.row)"
+                />
+              </td>
+            }
+
+            @for (cell of view.cells; track $index) {
+              <td [class]="cell.classes">{{ cell.value }}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (totalPages() > 1) {
+    <div class="p-4 border-t border-(--background)">
+      <ui-pagination
+        [meta]="paginationMeta()"
+        [showPageSize]="true"
+        [pageSizeOptions]="config().pageSizeOptions ?? [10, 25, 50, 100]"
+        [currentPageSize]="pageSize()"
+        (pageChange)="onPageChange($event)"
+        (pageSizeChange)="onPageSizeChange($event)"
+      />
+    </div>
+  }
+</div>

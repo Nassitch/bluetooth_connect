@@ -1,0 +1,41 @@
+<section class="page">
+  <bc-page-header
+    [title]="'Appareils'"
+    [subtitle]="'Appareils Bluetooth appairés, connectés et accessoires Apple détectés.'"
+  >
+    <ui-button
+      [label]="'Scanner'"
+      [icon]="{ name: 'refresh' }"
+      [loading]="devices.isLoading()"
+      (click)="scan()"
+    />
+  </bc-page-header>
+
+  @if (devices.error(); as error) {
+    <ui-empty-state
+      [title]="'Scan impossible'"
+      [description]="error.message"
+      [buttonText]="'Réessayer'"
+      (buttonClick)="scan()"
+    />
+  } @else if (devices.hasValue()) {
+    <div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,22rem),1fr))] gap-4">
+      @for (device of devices.value(); track device.address) {
+        <bc-device-card [device]="device" />
+      } @empty {
+        <ui-empty-state
+          class="col-span-full"
+          [title]="'Aucun appareil trouvé'"
+          [description]="'Vérifiez que le Bluetooth est activé et que vos appareils sont appairés.'"
+          [buttonText]="'Relancer le scan'"
+          (buttonClick)="scan()"
+        />
+      }
+    </div>
+  } @else {
+    <div class="flex flex-col items-center gap-4 py-16 text-(--text-secondary)">
+      <ui-spinner [size]="'l'" />
+      <p class="text-sm">Recherche des appareils Bluetooth…</p>
+    </div>
+  }
+</section>

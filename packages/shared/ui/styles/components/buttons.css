@@ -1,0 +1,173 @@
+/* Button. */
+
+.btn {
+  --btn-gap: 0.375rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--btn-gap);
+  flex-shrink: 0;
+  height: calc(0.25rem * 8);
+  padding-inline: 0.625rem;
+  border-radius: var(--round-xxs);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--white);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  border: none;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--primary-text);
+  outline-offset: 2px;
+}
+
+.btn.secondary {
+  color: var(--text-primary);
+  background-color: var(--gray-glace-light);
+  border-color: var(--glace-light);
+  border-style: solid;
+  border-width: 1px;
+}
+
+.custom-btn.has-icon {
+  padding: 8px 2rem;
+}
+
+/* -------------------------------------------- */
+/* Button sizes. */
+
+.btn.btn--xxs {
+  --btn-gap: 0.25rem;
+  height: calc(0.25rem * 6);
+  padding-inline: 0.5rem;
+  border-radius: calc(var(--round-xxs) - 0.125rem);
+  font-size: 0.75rem;
+}
+
+.btn.btn--xs {
+  --btn-gap: 0.25rem;
+  height: calc(0.25rem * 7);
+  padding-inline: 0.625rem;
+  border-radius: calc(var(--round-xxs) - 0.125rem);
+}
+
+.btn.btn--m {
+  height: calc(0.25rem * 9);
+  padding-inline: 0.625rem;
+}
+
+.btn.btn--l {
+  height: calc(0.25rem * 10);
+  padding-inline: 0.75rem;
+  border-radius: calc(var(--round-xxs) + 0.125rem);
+  font-size: 1rem;
+}
+
+.btn.btn--xl {
+  height: calc(0.25rem * 11);
+  padding-inline: 0.875rem;
+  border-radius: calc(var(--round-xxs) + 0.25rem);
+  font-size: 1rem;
+}
+
+.btn.btn--xxl {
+  height: calc(0.25rem * 12);
+  padding-inline: 1rem;
+  border-radius: calc(var(--round-xxs) + 0.375rem);
+  font-size: 1.125rem;
+}
+
+.btn svg {
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.btn:disabled {
+  pointer-events: none;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn[aria-invalid='true'] {
+  border: 1px solid #ef4444;
+}
+
+.btn[aria-invalid='true']:focus-visible {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+
+/* -------------------------------------------- */
+/* Custom button... */
+
+.custom-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  border-radius: var(--round-xxs);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  height: 36px;
+  padding: 8px 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  color: #1a202c;
+  outline: none;
+  cursor: pointer;
+}
+
+.custom-btn:hover {
+  background-color: #f7fafc;
+  color: #2d3748;
+}
+
+.custom-btn:focus-visible {
+  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.3);
+}
+
+.custom-btn:disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.custom-btn[aria-invalid='true'] {
+  border-color: #e53e3e;
+}
+
+.custom-btn[aria-invalid='true']:focus-visible {
+  box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.2);
+}
+
+.custom-btn svg {
+  pointer-events: none;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+/* -------------------------------------------- */
+/* Icon-only button styles. */
+
+.btn.icon-only {
+  aspect-ratio: 1;
+  padding: 0;
+}
+
+.btn.btn--rounded {
+  border-radius: 9999px;
+}

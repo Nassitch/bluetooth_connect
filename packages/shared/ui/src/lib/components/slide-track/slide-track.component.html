@@ -1,0 +1,7 @@
+<div
+  #track
+  class="flex items-start *:w-full *:shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+  [style.transform]="'translateX(' + index() * -100 + '%)'"
+>
+  <ng-content />
+</div>

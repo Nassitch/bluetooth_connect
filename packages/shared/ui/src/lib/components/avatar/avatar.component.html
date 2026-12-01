@@ -1,0 +1,7 @@
+<div
+  class="rounded-full flex items-center justify-center text-(--text-inverse) font-semibold"
+  [class]="currentSize()"
+  [style.background]="firstName() | autoColor"
+>
+  {{ firstName().charAt(0).toUpperCase() }}
+</div>

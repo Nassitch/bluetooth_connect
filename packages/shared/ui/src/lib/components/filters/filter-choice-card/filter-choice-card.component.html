@@ -1,0 +1,21 @@
+<ui-filter-card [title]="title()" [clearable]="value() !== filterAll" (cleared)="cleared.emit()">
+  <div
+    class="flex max-h-72 flex-col overflow-y-auto scrollbar-thin [scrollbar-color:color-mix(in_srgb,var(--text-secondary)_45%,transparent)_transparent] [scrollbar-gutter:stable] pr-4"
+    uiRadioGroup
+    [attr.aria-label]="title()"
+  >
+    @for (option of options(); track option.value) {
+      <div
+        class="flex cursor-pointer items-center gap-3 rounded-(--round-xxs) py-2 text-sm text-(--text-primary) outline-none focus-visible:outline-2 focus-visible:outline-(--primary)"
+        uiChoiceControl="radio"
+        [checked]="value() === option.value"
+        (click)="selected.emit(option.value)"
+      >
+        <ui-radio [checked]="value() === option.value" [decorative]="true" />
+        {{ option.label }}
+      </div>
+    }
+  </div>
+
+  <ng-content />
+</ui-filter-card>

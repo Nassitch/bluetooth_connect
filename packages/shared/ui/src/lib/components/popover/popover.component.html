@@ -1,0 +1,61 @@
+<div class="popover-container relative inline-block">
+  <div
+    #triggerElement
+    (click)="onTriggerClick()"
+    (mouseenter)="onTriggerEnter()"
+    (mouseleave)="onTriggerLeave()"
+    (focusin)="onTriggerFocusIn($event)"
+    (focusout)="onTriggerFocusOut($event)"
+  >
+    <ng-content select="[popover-trigger]"></ng-content>
+  </div>
+
+  @if (isOpen()) {
+    <div
+      #panel
+      [id]="panelId"
+      [attr.role]="trigger() === 'hover' ? 'tooltip' : 'dialog'"
+      class="z-50 w-64 rounded-(--round-xs) background-opacity text-(--text-primary) border border-t border-(--background)"
+      [attr.popover]="overlay() ? 'manual' : null"
+      [class.absolute]="!overlay()"
+      [class.fixed]="overlay()"
+      [class.inset-auto]="overlay()"
+      [class.m-0]="overlay()"
+      [class.p-0]="overlay()"
+      [class.overflow-y-auto]="overlay()"
+      [class.scrollbar-thin]="overlay()"
+      [class.invisible]="overlay() && !placement()"
+      [style.top.px]="overlay() ? placement()?.top : null"
+      [style.left.px]="overlay() ? placement()?.left : null"
+      [style.max-height.px]="overlay() ? placement()?.maxHeight : null"
+      [class.bottom-full]="!overlay() && position() === 'top'"
+      [class.top-full]="!overlay() && position() === 'bottom'"
+      [class.right-full]="!overlay() && position() === 'left'"
+      [class.left-full]="!overlay() && position() === 'right'"
+      [class.mb-2]="!overlay() && position() === 'top'"
+      [class.mt-2]="!overlay() && position() === 'bottom'"
+      [class.mr-2]="!overlay() && position() === 'left'"
+      [class.ml-2]="!overlay() && position() === 'right'"
+      [class.right-0]="
+        !overlay() && align() === 'end' && (position() === 'top' || position() === 'bottom')
+      "
+      [class.bottom-0]="
+        !overlay() && align() === 'end' && (position() === 'left' || position() === 'right')
+      "
+    >
+      @if (title()) {
+        <div class="px-4 py-3 border-b border-(--background)">
+          <h4 class="font-semibold text-(--text-primary)">{{ title() }}</h4>
+        </div>
+      }
+
+      <div class="py-2 px-4">
+        @if (text()) {
+          <p class="text-sm text-(--text-secondary)">{{ text() }}</p>
+        } @else {
+          <ng-content></ng-content>
+        }
+      </div>
+    </div>
+  }
+</div>

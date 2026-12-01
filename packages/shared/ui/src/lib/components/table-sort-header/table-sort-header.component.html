@@ -1,0 +1,13 @@
+<button
+  type="button"
+  class="relative inline-flex items-center rounded-(--round-xxs) cursor-pointer transition-colors hover:text-(--text-primary) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--primary)"
+  [class.text-(--text-primary)]="order() !== null"
+  (click)="toggle()"
+>
+  <ng-content />
+  <ui-icon
+    class="absolute top-1/2 left-full ml-1 -translate-y-1/2"
+    [iconName]="iconName()"
+    [size]="'xxs'"
+  />
+</button>

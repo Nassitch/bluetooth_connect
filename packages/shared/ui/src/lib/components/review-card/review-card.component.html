@@ -1,0 +1,23 @@
+<figure class="bg-(--background-light) rounded-(--round-s) p-8 flex flex-col gap-5">
+  <div class="flex gap-0.5" role="img" [attr.aria-label]="labels.feedback.rating(5, 5)">
+    @for (star of [1, 2, 3, 4, 5]; track star) {
+      <span class="text-2xl text-(--primary)" aria-hidden="true">★</span>
+    }
+  </div>
+  <blockquote class="text-sm text-(--text-primary) leading-relaxed italic flex-1">
+    <p>"{{ review().quote }}"</p>
+  </blockquote>
+  <p class="flex justify-end text-xs text-(--text-secondary) pt-2">{{ review().date }}</p>
+  <figcaption class="flex items-center gap-3">
+    <span
+      class="w-10 h-10 rounded-full bg-(--primary) flex items-center justify-center text-(--white) font-bold text-lg shrink-0"
+      aria-hidden="true"
+    >
+      {{ review().name.charAt(0) }}
+    </span>
+    <span class="flex flex-col">
+      <span class="text-sm font-semibold text-(--text-primary)">{{ review().name }}</span>
+      <span class="text-xs text-(--text-secondary)">{{ review().role }}</span>
+    </span>
+  </figcaption>
+</figure>

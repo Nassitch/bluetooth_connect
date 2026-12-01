@@ -1,0 +1,10 @@
+[
+  {
+    "label": "Désactivé",
+    "value": false
+  },
+  {
+    "label": "Activé",
+    "value": true
+  }
+]

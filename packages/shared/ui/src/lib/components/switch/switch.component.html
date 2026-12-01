@@ -1,0 +1,15 @@
+<button
+  type="button"
+  role="switch"
+  [attr.aria-checked]="value()"
+  [attr.aria-labelledby]="ariaLabelledby()"
+  [disabled]="disabled()"
+  [class]="trackClass()"
+  class="relative inline-flex items-center shrink-0 w-11 h-6 p-0.5 rounded-full cursor-pointer transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60"
+  (click)="toggle()"
+>
+  <span
+    [class]="thumbClass()"
+    class="block size-5 rounded-full bg-(--white) shadow-sm transition-transform duration-200"
+  ></span>
+</button>

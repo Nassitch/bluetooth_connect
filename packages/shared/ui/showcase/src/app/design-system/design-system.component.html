@@ -1,0 +1,729 @@
+<div class="container container-xl bg-(--background-light) my-4 rounded-(--round-s)">
+  <div class="flex items-center justify-between mb-8">
+    <div>
+      <h1 class="text-3xl font-bold text-(--secondary) mb-2">Design System</h1>
+      <p class="text-(--text-secondary)">
+        Bibliothèque complète de composants UI pour votre application Angular
+      </p>
+    </div>
+  </div>
+
+  <div class="mt-8 space-y-12">
+    <section>
+      <h2 class="text-2xl font-bold text-(--text-primary) mb-6">Avatar</h2>
+      <ui-bento-card [title]="'Avatars'" [inset]="true">
+        <div class="flex flex-col items-center px-12">
+          <div class="flex justify-between items-center gap-2 w-full">
+            <ui-avatar [firstName]="'Alice'" [size]="'xs'" />
+            <ui-avatar [firstName]="'Bernard'" [size]="'s'" />
+            <ui-avatar [firstName]="'Camille'" [size]="'m'" />
+            <ui-avatar [firstName]="'Daniel'" [size]="'l'" />
+            <ui-avatar [firstName]="'Élise'" [size]="'xl'" />
+          </div>
+          <div class="flex justify-between items-center mt-4 w-full">
+            @for (size of sizes; track size.id) {
+              <p [class]="'text-' + size.class + ' font-bold text-(--text-primary)'">
+                {{ size.name.toUpperCase() }}
+              </p>
+            }
+          </div>
+        </div>
+      </ui-bento-card>
+    </section>
+    <section>
+      <h2 class="text-2xl font-bold text-(--text-primary) mb-6">Input</h2>
+      <ui-bento-card [title]="'Champs de saisie'" [inset]="true">
+        <div class="space-y-6">
+          <div>
+            <h3 class="text-sm font-semibold text-(--secondary) mb-3">Types</h3>
+            <div class="flex flex-col form">
+              <ui-input [label]="'Email'" [type]="'email'" [placeholder]="'exemple@email.com'" />
+              <ui-input [label]="'Mot de passe'" [type]="'password'" />
+              <ui-input [label]="'Recherche'" [type]="'search'" [placeholder]="'Rechercher...'" />
+            </div>
+            <h3 class="text-sm font-semibold text-(--secondary) mb-3">Text Area</h3>
+            <div class="flex flex-col form">
+              <ui-text-area [label]="'description'" [placeholder]="'votre déscription ici ...'" />
+            </div>
+          </div>
+        </div>
+      </ui-bento-card>
+    </section>
+    <section>
+      <h2 class="text-2xl font-bold text-(--text-primary) mb-6">Input Number</h2>
+      <ui-bento-card [title]="'Champ numérique'" [inset]="true">
+        <div class="form">
+          <ui-input-number [label]="'Quantité'" [placeholder]="'0'" />
+          <ui-input-number
+            [label]="'Surface (m²)'"
+            [placeholder]="'0'"
+            [decimals]="2"
+            [step]="0.5"
+            [tooltip]="'Surface de plancher créée'"
+          />
+          <ui-input-number [label]="'Désactivé'" [placeholder]="'0'" [disabled]="true" />
+        </div>
+      </ui-bento-card>
+    </section>
+    <section>
+      <h2 class="text-2xl font-bold text-(--text-primary) mb-6">CheckBox</h2>
+      <ui-bento-card [title]="'Cases à cocher'" [inset]="true">
+        <div class="space-y-3">
+          <ui-check-box [label]="'Option 1'" />
+          <ui-check-box [label]="'Option 2'" />
+          <ui-check-box [label]="'Option 3 (Désactivée)'" [disabled]="true" />
+        </div>
+      </ui-bento-card>
+    </section>
+    <section>
+      <h2 class="text-2xl font-bold text-(--text-primary) mb-6">Radio</h2>
+      <ui-bento-card [title]="'Boutons radio'" [inset]="true">
+        <div class="space-y-3">
+          <div class="flex items-center gap-2">
+            <ui-radio [checked]="true" />
+            <span class="text-(--text-primary)">Choix 1 (sélectionné)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <ui-radio [checked]="false" />
+            <span class="text-(--text-primary)">Choix 2</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <ui-radio [checked]="false" [disabled]="true" />
+            <span class="text-(--text-secondary)">Choix 3 (désactivé)</span>
+          </div>
+        </div>
+      </ui-bento-card>
+    </section>
+    <section>
+      <h2 class="text-2xl font-bold text-(--text-primary) mb-6">Toggle Button</h2>
+      <ui-bento-card [title]="'Interrupteurs'" [inset]="true">
+        <div class="space-y-4">
+          <div>
+            <p class="text-sm text-(--text-secondary) mb-2">Activer les notifications</p>
+            <ui-toggle-button [options]="toggleOptions1" />
+          </div>
+          <div>
+            <p class="text-sm text-(--text-secondary) mb-2">Mode d'affichage</p>
+            <ui-toggle-button [options]="toggleOptions2" />
+          </div>
+          <div>
+            <p class="text-sm text-(--text-secondary) mb-2">Ton neutre</p>
+            <ui-toggle-button [options]="toggleOptions2" [tone]="'neutral'" />
+          </div>
+          <div>
+            <p class="text-sm text-(--text-secondary) mb-2">Options désactivées</p>
+            <ui-toggle-button [options]="toggleOptions3" [disabled]="true" />
+          </div>
+        </div>
+      </ui-bento-card>
+    </section>
+    <section>
+      <h2 class="text-2xl font-bold text-(--text-primary) mb-6">Select & Dropdown</h2>
+      <ui-bento-card [title]="'Listes déroulantes'" [inset]="true">
+        <div class="flex-col form">
+          <ui-select
+            [label]="'Type de projet'"
+            [placeholder]="'Sélectionnez un type'"
+            [options]="shortSelectOptions"
+          />
+          <ui-select
+            [label]="'Pays (avec recherche)'"
+            [placeholder]="'Sélectionnez un pays'"
+            [options]="selectOptions"
+            [searchable]="true"
+          />
+          <ui-dropdown [placeholder]="'Actions'" [options]="dropdownOptions" />
+          <ui-dropdown [placeholder]="'Actions'" [options]="dropdownOptions" [compact]="true" />
+        </div>
+      </ui-bento-card>
+    </section>
+    <section>
+      <h2 class="text-2xl font-bold text-(--text-primary) mb-6">Spinner</h2>
+      <ui-bento-card [title]="'Indicateurs de chargement'" [inset]="true">
+        <div class="flex items-center gap-6">
+          <ui-spinner [size]="'s'" />
+          <ui-spinner [size]="'m'" />
+          <ui-spinner [size]="'l'" />
+        </div>
+      </ui-bento-card>
+    </section>
+    <section>
+      <h2 class="text-2xl font-bold text-(--text-primary) mb-6">Breadcrumb</h2>
+      <ui-bento-card [title]="'Fil d\'Ariane'" [inset]="true">
+        <div class="space-y-6">
+          <div>
+            <h3 class="text-sm font-semibold text-(--secondary) mb-3">Avec accueil</h3>
+            <ui-breadcrumbs [items]="breadcrumbs" />
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold text-(--secondary) mb-3">Sans accueil</h3>
+            <ui-breadcrumbs [items]="breadcrumbs" [showHome]="false" />
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold text-(--secondary) mb-3">Chemin long</h3>
+            <ui-breadcrumbs [items]="breadcrumbsLong" />
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold text-(--secondary) mb-3">Avec icônes</h3>
+            <ui-breadcrumbs [items]="breadcrumbsIcons" [showHome]="false" />
+          </div>
+        </div>
+      </ui-bento-card>
+    </section>
+    <section>
+      <h2 class="text-2xl font-bold text-(--text-primary) mb-6">Pagination</h2>
+      <ui-bento-card [title]="'Pagination'" [inset]="true">
+        <ui-pagination
+          [meta]="paginationMeta"
+          [showPageSize]="true"
+          [pageSizeOptions]="[10, 25, 50, 100]"
+          [currentPageSize]="paginationMeta.limit"
+          (pageSizeChange)="onPageSizeChange($event)"
+        />
+      </ui-bento-card>
+    </section>
+    <section>
+      <h2 class="text-2xl font-bold text-(--text-primary) mb-6">Icon</h2>
+      <ui-bento-card [title]="'Icônes'" [inset]="true">
+        <div class="space-y-4">
+          <div>
+            <h3 class="text-sm font-semibold text-(--secondary) mb-3">Tailles</h3>
+            <div class="flex justify-between items-end gap-2 px-12">
+              @for (size of iconSizes; track size) {
+                <div class="flex flex-col items-center gap-2">
+                  <ui-icon [iconName]="'view'" [size]="size" [color]="'var(--text-primary)'" />
+                  <p class="text-xs font-bold text-(--text-primary)">{{ size.toUpperCase() }}</p>
+                </div>
+              }
+            </div>
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold text-(--secondary) mb-3">Couleurs</h3>
+            <div class="flex gap-6">
+              <div class="flex flex-col items-center gap-2">
+                <ui-icon [iconName]="'check'" [color]="'var(--success)'" />
+                <span class="text-xs text-(--text-secondary)">success</span>
+              </div>
+              <div class="flex flex-col items-center gap-2">
+                <ui-icon [iconName]="'cancel'" [color]="'var(--danger)'" />
+                <span class="text-xs text-(--text-secondary)">danger</span>
+              </div>
+              <div class="flex flex-col items-center gap-2">
+                <ui-icon [iconName]="'info'" [color]="'var(--primary)'" />
+                <span class="text-xs text-(--text-secondary)">primary</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ui-bento-card>
+    </section>
+    <section>
+      <h2 class="text-2xl font-bold text-(--text-primary) mb-6">Pin</h2>
+      <ui-bento-card [title]="'Code PIN'" [inset]="true">
+        <ui-pin />
+      </ui-bento-card>
+    </section>
+    <section>
+      <h2 class="text-2xl font-bold text-(--text-primary) mb-6">Calendar</h2>
+      <ui-bento-card [title]="'Calendrier'" [inset]="true">
+        <div class="form">
+          <ui-calendar [label]="'Date de début'" />
+          <ui-calendar [label]="'Désactivé'" [disabled]="true" />
+        </div>
+      </ui-bento-card>
+    </section>
+    <section>
+      <h2 class="text-2xl font-bold text-(--text-primary) mb-6">File Upload</h2>
+      <ui-bento-card [title]="'Téléchargement de fichiers'" [inset]="true">
+        <div class="space-y-4">
+          <div>
+            <h3 class="text-sm font-semibold text-(--secondary) mb-3">Zone de dépôt</h3>
+            <ui-upload
+              [profiles]="uploadDemoProfiles.document"
+              [deferred]="true"
+              [hint]="'PDF uniquement'"
+              [emptyLabel]="'Aucun fichier ajouté.'"
+            />
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold text-(--secondary) mb-3">Zone compacte</h3>
+            <ui-upload
+              [variant]="'compact'"
+              [label]="'Joindre une image'"
+              [profiles]="uploadDemoProfiles.image"
+              [deferred]="true"
+            />
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold text-(--secondary) mb-3">Bouton</h3>
+            <ui-upload
+              [variant]="'button'"
+              [label]="'Joindre une image'"
+              [profiles]="uploadDemoProfiles.image"
+              [deferred]="true"
+            />
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold text-(--secondary) mb-3">Mode icône seule</h3>
+            <ui-upload
+              [variant]="'icon'"
+              [label]="'Joindre un document'"
+              [profiles]="uploadDemoProfiles.document"
+              [deferred]="true"
+              [maxCount]="1"
+            />
+          </div>
+        </div>
+      </ui-bento-card>
+    </section>
+    <section>
+      <h2 class="text-2xl font-bold text-(--text-primary) mb-6">Choice Card</h2>
+      <ui-bento-card [title]="'Cartes de choix'" [inset]="true">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <ui-choice-card
+            [label]="'Option A'"
+            [description]="'Description de l\'option A'"
+            [value]="'optionA'"
+          />
+          <ui-choice-card
+            [label]="'Option B'"
+            [description]="'Description de l\'option B'"
+            [value]="'optionB'"
+          />
+          <ui-choice-card
+            [label]="'Option C'"
+            [description]="'Description de l\'option C'"
+            [value]="'optionC'"
+          />
+        </div>
+      </ui-bento-card>
+    </section>
+    <section>
+      <h2 class="text-2xl font-bold text-(--text-primary) mb-6">Dialog</h2>
+      <ui-bento-card [title]="'Boîtes de dialogue'" [inset]="true">
+        <div class="space-y-4">
+          <div>
+            <p class="text-sm text-(--text-secondary) mb-2">Dialog standard</p>
+            <ui-button
+              [label]="'Ouvrir Dialog'"
+              [color]="'primary'"
+              [size]="'s'"
+              (click)="openStandardDialog()"
+            />
+          </div>
+        </div>
+        <ui-dialog #standardDialog [title]="'Titre de la dialog'" [size]="'m'">
+          <div class="p-4">
+            <p class="text-(--text-secondary)">
+              Ceci est le contenu de la dialog. Vous pouvez y mettre n'importe quel contenu HTML.
+            </p>
+          </div>
+        </ui-dialog>
+      </ui-bento-card>
+    </section>
+    <section>
+      <h2 class="text-2xl font-bold text-(--text-primary) mb-6">Confirm Dialog</h2>
+      <ui-bento-card [title]="'Boîtes de confirmation'" [inset]="true">
+        <div class="space-y-4">
+          <div>
+            <p class="text-sm text-(--text-secondary) mb-2">Dialog de confirmation</p>
+            <ui-button
+              [label]="'Ouvrir Confirmation'"
+              [color]="'danger'"
+              [size]="'s'"
+              (click)="openConfirmDialog()"
+            />
+          </div>
+        </div>
+        <ui-confirm-dialog
+          #confirmDialog
+          [title]="'Confirmer l\'action'"
+          [message]="'Êtes-vous sûr de vouloir effectuer cette action ?'"
+          [delete]="true"
+          (confirm)="handleConfirm()"
+        />
+      </ui-bento-card>
+    </section>
+    <section>
+      <h2 class="text-2xl font-bold text-(--text-primary) mb-6">Toast</h2>
+      <ui-bento-card [title]="'Notifications toast'" [inset]="true">
+        <div class="flex items-center gap-3 flex-wrap">
+          <ui-button
+            [label]="'Success'"
+            [color]="'success'"
+            [size]="'s'"
+            (click)="showSuccessToast()"
+          />
+          <ui-button
+            [label]="'Error'"
+            [color]="'danger'"
+            [size]="'s'"
+            (click)="showErrorToast()"
+          />
+          <ui-button
+            [label]="'Warning'"
+            [color]="'warning'"
+            [size]="'s'"
+            (click)="showWarningToast()"
+          />
+          <ui-button [label]="'Info'" [color]="'info'" [size]="'s'" (click)="showInfoToast()" />
+        </div>
+      </ui-bento-card>
+    </section>
+    <section>
+      <h2 class="text-2xl font-bold text-(--text-primary) mb-6">Buttons</h2>
+      <ui-bento-card [title]="'Boutons'" [inset]="true">
+        <div class="space-y-6">
+          <div>
+            <h3 class="text-sm font-semibold text-(--text-secondary) mb-3">Couleurs</h3>
+            <div class="flex items-center gap-3 flex-wrap">
+              <ui-button [label]="'Primary'" [color]="'primary'" [size]="'s'" />
+              <ui-button [label]="'Accent'" [next]="true" [size]="'s'" />
+              <ui-button [label]="'Secondary'" [color]="'secondary'" [size]="'s'" />
+              <ui-button [label]="'Secondary-dark'" [color]="'secondary-dark'" [size]="'s'" />
+              <ui-button [label]="'Danger'" [color]="'danger'" [size]="'s'" />
+              <ui-button [label]="'Success'" [color]="'success'" [size]="'s'" />
+              <ui-button [label]="'Info'" [color]="'info'" [size]="'s'" />
+              <ui-button [label]="'Warning'" [color]="'warning'" [size]="'s'" />
+            </div>
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold text-(--text-secondary) mb-3">Tailles</h3>
+            <div class="flex items-center gap-3 flex-wrap">
+              <ui-button [label]="'XXS'" [color]="'primary'" [size]="'xxs'" />
+              <ui-button [label]="'XS'" [color]="'primary'" [size]="'xs'" />
+              <ui-button [label]="'Small'" [color]="'primary'" [size]="'s'" />
+              <ui-button [label]="'Medium'" [color]="'primary'" [size]="'m'" />
+              <ui-button [label]="'Large'" [color]="'primary'" [size]="'l'" />
+              <ui-button [label]="'Extra Large'" [color]="'primary'" [size]="'xl'" />
+              <ui-button [label]="'XXL'" [color]="'primary'" [size]="'xxl'" />
+            </div>
+            <div class="mt-3">
+              <ui-button [label]="'Pleine largeur'" [color]="'primary'" [size]="'full'" />
+            </div>
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold text-(--text-secondary) mb-3">Avec icônes</h3>
+            <div class="flex items-center gap-3 flex-wrap">
+              <ui-button
+                [label]="'Gauche'"
+                [color]="'primary'"
+                [size]="'s'"
+                [icon]="{
+                  name: 'arrow-left',
+                  color: 'var(--white)',
+                  position: 'left',
+                }"
+              />
+              <ui-button
+                [label]="'Check'"
+                [color]="'success'"
+                [size]="'s'"
+                [icon]="{ name: 'check', position: 'left' }"
+              />
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold text-(--text-secondary) mb-3">Icône seule</h3>
+          <div class="flex items-center gap-3 flex-wrap">
+            <ui-button
+              [label]="'Edit'"
+              [color]="'primary'"
+              [size]="'s'"
+              [iconOnly]="true"
+              [icon]="{ name: 'edit' }"
+            />
+            <ui-button
+              [label]="'Delete'"
+              [color]="'danger'"
+              [size]="'s'"
+              [iconOnly]="true"
+              [icon]="{ name: 'delete' }"
+            />
+            <ui-button
+              [label]="'Settings'"
+              [color]="'secondary'"
+              [size]="'s'"
+              [iconOnly]="true"
+              [icon]="{ name: 'settings' }"
+            />
+          </div>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold text-(--text-secondary) mb-3">Arrondi</h3>
+          <div class="flex items-center gap-3 flex-wrap">
+            <ui-button
+              [label]="'Précédent'"
+              [color]="'secondary-dark'"
+              [size]="'xs'"
+              [iconOnly]="true"
+              [rounded]="true"
+              [icon]="{ name: 'chevron-left' }"
+            />
+            <ui-button
+              [label]="'Suivant'"
+              [color]="'secondary-dark'"
+              [iconOnly]="true"
+              [rounded]="true"
+              [icon]="{ name: 'chevron-right' }"
+            />
+            <ui-button
+              [label]="'Notifications'"
+              [color]="'secondary-dark'"
+              [size]="'l'"
+              [iconOnly]="true"
+              [rounded]="true"
+              [icon]="{ name: 'bell' }"
+            />
+            <ui-button
+              [label]="'Ajouter'"
+              [color]="'primary'"
+              [size]="'l'"
+              [iconOnly]="true"
+              [rounded]="true"
+              [icon]="{ name: 'add' }"
+            />
+            <ui-button
+              [label]="'Bouton pilule'"
+              [color]="'secondary'"
+              [rounded]="true"
+              [icon]="{ name: 'chevron-right', position: 'right' }"
+            />
+          </div>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold text-(--text-secondary) mb-3">États</h3>
+          <div class="flex items-center gap-3 flex-wrap">
+            <ui-button [label]="'Normal'" [color]="'primary'" [size]="'s'" />
+            <ui-button [label]="'Désactivé'" [color]="'primary'" [size]="'s'" [disabled]="true" />
+            <ui-button [label]="''" [color]="'primary'" [size]="'s'" [loading]="true" />
+            <ui-button
+              [label]="'Loading'"
+              [color]="'primary'"
+              [size]="'s'"
+              [loading]="isLoadingButton()"
+              (click)="onLoadingButton()"
+            />
+          </div>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold text-(--text-secondary) mb-3">Copie de texte</h3>
+          <div class="flex items-center gap-3 flex-wrap">
+            <ui-button
+              [label]="'Copier ID'"
+              [color]="'primary'"
+              [size]="'s'"
+              [copyText]="'abc123-def456-ghi789'"
+            />
+            <ui-button
+              [label]="'Copier Email'"
+              [color]="'secondary-dark'"
+              [size]="'s'"
+              [copyText]="'exemple@email.com'"
+            />
+            <ui-button
+              [label]="'Copier Token'"
+              [color]="'secondary'"
+              [size]="'s'"
+              [copyText]="'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9'"
+            />
+          </div>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold text-(--text-secondary) mb-3">Slide arrow</h3>
+          <div class="flex gap-2">
+            <ui-button [next]="true" />
+            <ui-button
+              [label]="'Retour'"
+              [color]="'secondary-dark'"
+              [slide]="'back'"
+              [icon]="{
+                name: 'arrow-left',
+                color: 'var(--text-primary)',
+                position: 'right',
+              }"
+            />
+          </div>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold text-(--text-secondary) mb-3">Slide icône centrée</h3>
+          <div class="flex gap-2">
+            <ui-button
+              [label]="'Supprimer'"
+              [color]="'danger'"
+              [slide]="'center'"
+              [icon]="{
+                name: 'delete',
+                position: 'left',
+              }"
+            />
+          </div>
+        </div>
+      </ui-bento-card>
+    </section>
+    <section>
+      <h2 class="text-2xl font-bold text-(--text-primary) mb-6">Badges</h2>
+      <ui-bento-card [title]="'Variantes de badges'" [inset]="true">
+        <div class="space-y-4">
+          <div class="flex items-center gap-3 flex-wrap">
+            <ui-badge [text]="'Primary'" [variant]="'primary'" />
+            <ui-badge [text]="'Secondary'" [variant]="'secondary'" />
+            <ui-badge [text]="'Secondary-dark'" [variant]="'secondary-dark'" />
+            <ui-badge [text]="'Success'" [variant]="'success'" />
+            <ui-badge [text]="'Danger'" [variant]="'danger'" />
+            <ui-badge [text]="'Warning'" [variant]="'warning'" />
+            <ui-badge [text]="'Info'" [variant]="'info'" />
+          </div>
+          <div class="flex items-center gap-3 flex-wrap">
+            <ui-badge [text]="'Architecture'" [variant]="'auto'" />
+            <ui-badge [text]="'Démarches'" [variant]="'auto'" />
+            <ui-badge [text]="'Urbanisme'" [variant]="'auto'" />
+            <ui-badge [text]="'Travaux'" [variant]="'auto'" />
+          </div>
+          <div class="flex items-center gap-3 flex-wrap">
+            <ui-badge [text]="'Small'" />
+            <ui-badge [text]="'Medium'" [size]="'m'" />
+            <ui-badge [text]="'Large'" [size]="'l'" />
+          </div>
+          <div class="flex items-center gap-3 flex-wrap">
+            <ui-badge [text]="'Avec point'" [variant]="'success'" [dot]="true" />
+            <ui-badge [text]="'Supprimable'" [variant]="'primary'" [removable]="true" />
+          </div>
+        </div>
+      </ui-bento-card>
+    </section>
+    <section>
+      <h2 class="text-2xl font-bold text-(--secondary) mb-6">Data Table</h2>
+      <ui-bento-card [inset]="true">
+        <ui-data-table [data]="tableData" [columns]="tableColumns" />
+      </ui-bento-card>
+    </section>
+    <section>
+      <h2 class="text-2xl font-bold text-(--secondary) mb-6">Tabs</h2>
+      <ui-bento-card [inset]="true">
+        <ui-tabs [tabs]="tabs" [activeTabId]="activeTab()" (tabChange)="onTabChange($event)">
+          @if (activeTab() === 'tab1') {
+            <div class="p-4"><p class="text-(--text-secondary)">Contenu de l'onglet 1</p></div>
+          }
+          @if (activeTab() === 'tab2') {
+            <div class="p-4"><p class="text-(--text-secondary)">Contenu de l'onglet 2</p></div>
+          }
+        </ui-tabs>
+      </ui-bento-card>
+    </section>
+    <section>
+      <h2 class="text-2xl font-bold text-(--secondary) mb-6">Accordion</h2>
+      <ui-bento-card [inset]="true">
+        <ui-accordion [items]="accordionItems" />
+      </ui-bento-card>
+    </section>
+    <section>
+      <h2 class="text-2xl font-bold text-(--secondary) mb-6">Tooltip & Popover</h2>
+      <ui-bento-card [inset]="true">
+        <div class="space-y-6">
+          <div>
+            <h3 class="text-sm font-semibold text-(--secondary) mb-3">Tooltip</h3>
+            <div class="flex items-center gap-4 flex-wrap">
+              <ui-button
+                [label]="'Haut'"
+                [color]="'primary'"
+                [size]="'s'"
+                [tooltip]="'Tooltip en haut'"
+                [tooltipPosition]="'top'"
+              />
+              <ui-button
+                [label]="'Bas'"
+                [color]="'primary'"
+                [size]="'s'"
+                [tooltip]="'Tooltip en bas'"
+                [tooltipPosition]="'bottom'"
+              />
+              <ui-button
+                [label]="'Gauche'"
+                [color]="'primary'"
+                [size]="'s'"
+                [tooltip]="'Tooltip à gauche'"
+                [tooltipPosition]="'left'"
+              />
+              <ui-button
+                [label]="'Droite'"
+                [color]="'primary'"
+                [size]="'s'"
+                [tooltip]="'Tooltip à droite'"
+                [tooltipPosition]="'right'"
+              />
+            </div>
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold text-(--secondary) mb-3">Popover</h3>
+            <ui-popover [title]="'Titre du popover'" [trigger]="'click'">
+              <div popover-trigger>
+                <ui-button [label]="'Cliquer pour popover'" [color]="'secondary'" [size]="'s'" />
+              </div>
+              <p class="text-sm text-(--text-secondary)">
+                Contenu du popover avec des informations supplémentaires.
+              </p>
+            </ui-popover>
+          </div>
+        </div>
+      </ui-bento-card>
+    </section>
+    <section>
+      <h2 class="text-2xl font-bold text-(--secondary) mb-6">Stepper</h2>
+      <ui-bento-card [inset]="true">
+        <ui-stepper [steps]="steps">
+          <div class="p-6 bg-(--background-light) rounded-(--round-xs)">
+            <p class="text-(--text-secondary)">Contenu de l'étape en cours</p>
+          </div>
+        </ui-stepper>
+      </ui-bento-card>
+    </section>
+    <section>
+      <h2 class="text-2xl font-bold text-(--secondary) mb-6">Empty State</h2>
+      <ui-bento-card [inset]="true">
+        <ui-empty-state
+          [title]="'Aucun élément'"
+          [description]="'Commencez par créer votre premier élément'"
+          [buttonText]="isLoading() ? 'Chargement...' : 'Créer un élément'"
+          (buttonClick)="onEmptyStateAction()"
+        />
+      </ui-bento-card>
+    </section>
+
+    <section>
+      <h2 class="text-2xl font-bold text-(--secondary) mb-6">Loading Skeleton</h2>
+      <div class="space-y-6">
+        <div>
+          <h3 class="text-sm font-semibold text-(--secondary) mb-3">Texte</h3>
+          <div class="space-y-2">
+            <p [uiSkeleton]="true">Ceci est un texte squelette</p>
+            <p [uiSkeleton]="true">Une autre ligne</p>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold text-(--secondary) mb-3">Cercle (Avatar)</h3>
+          <div [uiSkeleton]="true" [skeletonVariant]="'circle'" [skeletonWidth]="'48px'"></div>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold text-(--secondary) mb-3">Rectangle (Carte)</h3>
+          <div
+            [uiSkeleton]="true"
+            [skeletonVariant]="'rectangle'"
+            [skeletonHeight]="'150px'"
+            [skeletonWidth]="'300px'"
+          ></div>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold text-(--secondary) mb-3">Bouton</h3>
+          <ui-button
+            [uiSkeleton]="true"
+            [label]="'Bouton skeleton'"
+            [color]="'primary'"
+            [size]="'s'"
+          />
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

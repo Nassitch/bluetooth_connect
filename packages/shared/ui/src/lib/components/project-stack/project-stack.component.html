@@ -1,0 +1,13 @@
+@if (firstProject(); as project) {
+  <span
+    class="inline-flex items-center gap-2 h-9 min-w-0 rounded-full border border-(--text-tertiary) bg-(--primary-light) px-3"
+  >
+    @if (project.icon) {
+      <img [src]="project.icon" alt="" class="w-5 h-5 shrink-0 object-contain" />
+    }
+    <span class="text-sm font-semibold text-(--text-primary) truncate">{{ project.label }}</span>
+  </span>
+}
+@if (extraProjects().length > 0) {
+  <ui-count-bubble [items]="extraProjects()" />
+}

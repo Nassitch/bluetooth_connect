@@ -1,0 +1,7 @@
+<canvas #canvas class="block h-full w-full" role="img" [attr.aria-label]="label()"></canvas>
+<div #textLayer class="textLayer"></div>
+@if (overlay(); as template) {
+  <ng-container
+    *ngTemplateOutlet="template; context: { $implicit: page().pageNumber, ratio: aspectRatio() }"
+  />
+}

@@ -1,0 +1,90 @@
+<div class="w-full">
+  <div class="flex items-center justify-between">
+    @for (step of steps(); track $index; let isLast = $last) {
+      <div class="flex items-center" [class.flex-1]="!isLast">
+        <span class="flex shrink-0" [uiTooltip]="step.label">
+          <button
+            type="button"
+            (click)="goToStep($index)"
+            [disabled]="!isStepClickable($index) || busy()"
+            [attr.aria-label]="labels.navigation.stepWithLabel($index + 1, step.label)"
+            [attr.aria-current]="isStepActive($index) ? 'step' : null"
+            class="w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-semibold transition-all"
+            [class.cursor-pointer]="isStepClickable($index)"
+            [class.cursor-not-allowed]="!isStepClickable($index)"
+            [class]="
+              isStepActive($index)
+                ? 'bg-(--primary) text-white'
+                : step.completed
+                  ? 'bg-(--success-light) text-(--success)'
+                  : step.error
+                    ? 'bg-(--danger-light) text-(--danger)'
+                    : 'bg-(--background) text-(--text-primary)'
+            "
+          >
+            @if (step.completed) {
+              <ui-icon [iconName]="'check'" [size]="'m'" [color]="'var(--success)'" />
+            } @else if (step.error) {
+              <ui-icon [iconName]="'cancel'" [size]="'m'" [color]="'var(--danger)'" />
+            } @else {
+              <span>{{ $index + 1 }}</span>
+            }
+          </button>
+        </span>
+
+        @if (!isLast) {
+          <div
+            class="flex-1 h-0.5 mx-1 sm:mx-2"
+            [class]="
+              steps()[$index + 1].completed || isStepActive($index + 1)
+                ? 'bg-(--primary)'
+                : 'bg-(--background-light)'
+            "
+          ></div>
+        }
+      </div>
+    }
+  </div>
+
+  @if (currentStep(); as step) {
+    <div class="mt-4 text-center" aria-live="polite">
+      <p class="text-xs font-medium text-(--text-secondary)">
+        {{ labels.navigation.stepOf(currentStepIndex() + 1, steps().length) }}
+      </p>
+      <p class="mt-1 text-base font-bold text-(--primary)">{{ step.label }}</p>
+      @if (step.description) {
+        <p class="mt-1 text-sm text-(--text-secondary)">{{ step.description }}</p>
+      }
+    </div>
+  }
+
+  <div class="mt-8">
+    <ng-content></ng-content>
+  </div>
+
+  <div class="flex items-center justify-between mt-6">
+    <ui-button
+      [label]="labels.common.previous"
+      [color]="'secondary-dark'"
+      [slide]="'back'"
+      [icon]="{
+        name: 'arrow-left',
+        color: 'var(--text-primary)',
+        position: 'right',
+      }"
+      [disabled]="!canGoPrevious() || busy()"
+      [loading]="previousLoading()"
+      (click)="previous()"
+    />
+    @if (nextAction(); as nextAction) {
+      <ng-container [ngTemplateOutlet]="nextAction" />
+    } @else {
+      <ui-button
+        [next]="true"
+        [disabled]="!hasNext() || busy()"
+        [loading]="nextLoading()"
+        (click)="next()"
+      />
+    }
+  </div>
+</div>

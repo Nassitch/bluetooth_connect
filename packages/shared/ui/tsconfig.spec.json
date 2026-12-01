@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc/spec",
+    "types": ["jasmine"],
+    "paths": {
+      "@crepuscule/ui": ["./src/public-api.ts"]
+    }
+  },
+  "include": ["src/**/*.ts", "showcase/src/**/*.ts"]
+}

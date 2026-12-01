@@ -1,0 +1,120 @@
+<input
+  #fileInput
+  type="file"
+  class="hidden"
+  [accept]="accept()"
+  [multiple]="multiple()"
+  [disabled]="disabled() || loading()"
+  (change)="onFileInputChange($event)"
+/>
+
+@switch (variant()) {
+  @case ('hidden') {}
+  @case ('button') {
+    <ui-button
+      [label]="label()"
+      [color]="buttonColor()"
+      [icon]="{ name: 'upload' }"
+      [loading]="loading()"
+      [disabled]="disabled()"
+      (click)="triggerFileInput()"
+    />
+  }
+  @case ('icon') {
+    <ui-button
+      [label]="''"
+      [color]="buttonColor()"
+      [iconOnly]="true"
+      [icon]="{ name: 'upload' }"
+      [ariaLabel]="label()"
+      [loading]="loading()"
+      [disabled]="disabled()"
+      (click)="triggerFileInput()"
+    />
+  }
+  @default {
+    <div
+      class="relative isolate overflow-hidden flex flex-col items-center justify-center rounded-(--round-s) border-2 border-dashed text-center transition-colors"
+      [class]="zoneClass()"
+      [class.gap-3]="!isCompact()"
+      [class.px-6]="!isCompact()"
+      [class.py-10]="!isCompact()"
+      [class.gap-2]="isCompact()"
+      [class.p-4]="isCompact()"
+      [class.opacity-60]="disabled()"
+      (dragover)="onDragOver($event)"
+      (dragleave)="onDragLeave($event)"
+      (drop)="onDrop($event)"
+    >
+      @if (progress()) {
+        <div
+          class="dropzone-fill pointer-events-none absolute inset-x-0 bottom-0 -z-10 bg-(--primary-light) transition-[height] duration-300 ease-out"
+          [style.height.%]="percent()"
+          aria-hidden="true"
+        ></div>
+      }
+
+      @if (isCompact()) {
+        <ui-button
+          [label]="label()"
+          [color]="buttonColor()"
+          [size]="'s'"
+          [icon]="{ name: 'upload' }"
+          [loading]="loading()"
+          [disabled]="disabled()"
+          (click)="triggerFileInput()"
+        />
+        @if (progress()) {
+          <ng-container *ngTemplateOutlet="progressStatus" />
+        } @else {
+          <p class="text-xs text-(--text-secondary)">{{ labels.upload.orDropHere(dropLabel()) }}</p>
+        }
+      } @else {
+        @if (progress()) {
+          <ng-container *ngTemplateOutlet="progressStatus" />
+        } @else if (loading()) {
+          <ui-spinner [size]="'m'" />
+        } @else {
+          <ui-icon [iconName]="'upload'" [color]="'var(--primary)'" [size]="'xxl'" />
+        }
+
+        <p class="text-sm font-medium text-(--text-primary)">
+          {{ labels.upload.dropHere(dropLabel()) }}
+        </p>
+        <p class="text-xs text-(--text-secondary)">ou</p>
+
+        <ui-button
+          [label]="label()"
+          [color]="buttonColor()"
+          [size]="'s'"
+          [disabled]="disabled() || loading()"
+          (click)="triggerFileInput()"
+        />
+      }
+
+      @if (hint()) {
+        <p class="text-xs text-(--text-secondary)">{{ hint() }}</p>
+      }
+    </div>
+  }
+}
+
+<ng-template #progressStatus>
+  <div
+    class="dropzone-progress flex items-center"
+    [class]="isCompact() ? 'gap-1.5' : 'flex-col gap-1'"
+    role="progressbar"
+    aria-valuemin="0"
+    [attr.aria-valuemax]="percentScale"
+    [attr.aria-valuenow]="percent()"
+    [attr.aria-valuetext]="percent() + ' % · ' + progressLabel()"
+  >
+    <span
+      class="font-bold tabular-nums text-(--primary)"
+      [class]="isCompact() ? 'text-xs' : 'text-3xl'"
+    >
+      {{ percent() }} %
+    </span>
+    <span class="text-xs text-(--text-secondary)">{{ progressLabel() }}</span>
+  </div>
+</ng-template>

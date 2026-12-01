@@ -1,0 +1,31 @@
+<ng-template #dot>
+  @if (checked()) {
+    <span
+      data-slot="radio-group-indicator"
+      class="pointer-events-none absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--background-light)"
+    ></span>
+  }
+</ng-template>
+
+@if (decorative()) {
+  <span
+    aria-hidden="true"
+    data-slot="radio-group-item"
+    [class]="indicatorClasses"
+    [attr.data-checked]="checked() || null"
+  >
+    <ng-container [ngTemplateOutlet]="dot" />
+  </span>
+} @else {
+  <button
+    type="button"
+    role="radio"
+    data-slot="radio-group-item"
+    [attr.aria-checked]="checked()"
+    [attr.data-checked]="checked() || null"
+    [disabled]="disabled()"
+    [class]="buttonClasses"
+  >
+    <ng-container [ngTemplateOutlet]="dot" />
+  </button>
+}

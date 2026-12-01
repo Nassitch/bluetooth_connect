@@ -1,0 +1,23 @@
+<span [class]="classes()" [style.background]="isAuto() ? (label() | autoColor) : null">
+  @if (dot()) {
+    <span class="relative flex w-1.5 h-1.5">
+      @if (pulse()) {
+        <span
+          class="absolute inline-flex w-full h-full rounded-full bg-current opacity-75 animate-ping motion-reduce:hidden"
+        ></span>
+      }
+      <span class="relative inline-flex w-1.5 h-1.5 rounded-full bg-current"></span>
+    </span>
+  }
+  {{ text() }}
+  @if (removable()) {
+    <button
+      type="button"
+      class="ml-1 rounded-full hover:opacity-70 transition-opacity outline-none focus-visible:outline-2 focus-visible:outline-(--primary) cursor-pointer"
+      [attr.aria-label]="removeAriaLabel()"
+      (click)="removed.emit()"
+    >
+      <ui-icon [iconName]="'cancel'" [size]="'xs'" [color]="removeIconColor()" />
+    </button>
+  }
+</span>

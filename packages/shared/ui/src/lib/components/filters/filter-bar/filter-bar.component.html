@@ -1,0 +1,72 @@
+<form [formGroup]="form()">
+  <div class="flex flex-col">
+    <div class="flex flex-wrap items-center gap-2">
+      @for (trigger of triggers(); track trigger.id) {
+        <button
+          type="button"
+          data-filter-trigger
+          class="inline-flex h-7 cursor-pointer items-center gap-2 rounded-(--round-xxs) border bg-(--background-light) px-3 text-sm font-medium transition-colors hover:border-(--primary)"
+          [class.border-(--primary)]="isTriggerActive(trigger)"
+          [class.text-(--primary-text)]="isTriggerActive(trigger)"
+          [class.border-(--glace-light)]="!isTriggerActive(trigger)"
+          [class.text-(--text-primary)]="!isTriggerActive(trigger)"
+          [attr.aria-expanded]="panel()?.id === trigger.id"
+          aria-haspopup="dialog"
+          (click)="toggle(trigger, $event)"
+        >
+          {{ trigger.label }}
+          <ui-icon
+            [iconName]="panel()?.id === trigger.id ? 'chevron-up' : 'chevron-down'"
+            [size]="'xs'"
+          />
+        </button>
+      }
+    </div>
+
+    <ui-filter-chips [chips]="chips()" (removed)="removeChip($event)" (resetAll)="reset()" />
+  </div>
+
+  @if (panel(); as panel) {
+    <ui-filter-panel
+      [anchor]="panel.anchor"
+      animate.leave="-translate-y-2 scale-95 opacity-0"
+      (closed)="closePanel()"
+    >
+      @if (panel.id === searchPanelId) {
+        <ui-filter-search-card
+          [form]="form()"
+          [fields]="searchFilters()"
+          [clearable]="searchActive()"
+          (cleared)="clear(searchFilters())"
+        />
+      } @else if (activeFilter(); as filter) {
+        @if (filter.kind === 'choice') {
+          <ui-filter-choice-card
+            [title]="filter.label"
+            [options]="filter.options"
+            [value]="value(filter.key)"
+            (selected)="select(filter, $event)"
+            (cleared)="clear([filter])"
+          >
+            @if (activeDateKey(filter); as dateKey) {
+              <ui-calendar
+                [id]="'filter-' + dateKey"
+                [label]="labels.filter.referenceDate"
+                [formControlName]="dateKey"
+                [control]="form().controls[dateKey]"
+              />
+            }
+          </ui-filter-choice-card>
+        } @else if (filter.kind === 'multi') {
+          <ui-filter-check-card
+            [title]="filter.label"
+            [options]="filter.options"
+            [values]="values(filter.key)"
+            (toggled)="toggleValue(filter, $event)"
+            (cleared)="clear([filter])"
+          />
+        }
+      }
+    </ui-filter-panel>
+  }
+</form>

@@ -1,0 +1,12 @@
+@if (custom()) {
+  <span
+    class="block [&>svg]:size-full"
+    [class]="currentSize()"
+    [style.color]="color()"
+    [uiCustomIcon]="iconName()"
+  ></span>
+} @else {
+  <svg class="block" [class]="currentSize()" [style.color]="color()" focusable="false">
+    <use [attr.href]="spriteHref()" />
+  </svg>
+}

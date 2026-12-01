@@ -1,0 +1,47 @@
+<div class="flex items-start gap-3">
+  <div
+    [id]="boxId"
+    class="custom-checkbox mt-1"
+    [class.indeterminate]="indeterminate()"
+    [class.bg-dark]="darkTheme()"
+    role="checkbox"
+    [attr.aria-checked]="ariaChecked()"
+    [attr.aria-disabled]="isDisabled() || null"
+    [attr.aria-invalid]="invalid() || null"
+    [attr.aria-required]="required() || null"
+    [attr.aria-label]="ariaLabel() ?? null"
+    [attr.aria-labelledby]="labelledBy()"
+    [attr.aria-describedby]="description() ? descriptionId : null"
+    [attr.tabindex]="isDisabled() ? -1 : 0"
+    (click)="toggle()"
+    (keydown.space)="onSpace($event)"
+  >
+    <div class="custom-checkbox-indicator">
+      <ui-icon [iconName]="indeterminate() ? 'minus' : 'check'" [size]="'xs'" />
+    </div>
+  </div>
+  @if (label() || description()) {
+    <div class="flex-1">
+      <span
+        [id]="labelId"
+        class="text-sm font-medium text-(--text-primary) cursor-pointer"
+        (click)="toggle()"
+      >
+        {{ label() }}
+        @if (required()) {
+          <span aria-hidden="true">*</span>
+        }
+      </span>
+      @if (description()) {
+        <p [id]="descriptionId" class="text-xs text-(--text-tertiary) mt-1">{{ description() }}</p>
+      }
+      <div
+        [id]="contentId"
+        class="empty:hidden text-xs text-(--text-tertiary) mt-1 cursor-pointer select-none"
+        (click)="toggleFromContent($event)"
+      >
+        <ng-content />
+      </div>
+    </div>
+  }
+</div>

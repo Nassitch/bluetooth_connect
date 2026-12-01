@@ -1,0 +1,48 @@
+<ui-bento-card class="h-full" [title]="title()">
+  <div class="flex flex-col gap-6">
+    <div class="flex flex-wrap items-center gap-2">
+      <ui-badge
+        [text]="status().label"
+        [variant]="status().variant"
+        [dot]="device().connected"
+        [pulse]="device().connected"
+      />
+      <ui-badge [text]="transport()" [variant]="'secondary'" />
+      @if (device().favorite) {
+        <ui-badge [text]="favoriteLabel" [variant]="'yellow'" />
+      }
+    </div>
+
+    @if (batteries().length) {
+      <div class="grid grid-cols-[repeat(auto-fit,minmax(5rem,1fr))] gap-4">
+        @for (battery of batteries(); track battery.label) {
+          <ui-key-figure
+            [label]="battery.label"
+            [value]="battery.value"
+            [info]="battery.info"
+            [highlighted]="battery.charging"
+          />
+        }
+      </div>
+    }
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      @for (fact of facts(); track fact.label) {
+        <ui-info-field [label]="fact.label" [value]="fact.value" />
+      }
+    </div>
+
+    @if (services().length) {
+      <ui-accordion [items]="services()" />
+    }
+
+    <div class="flex justify-end">
+      <ui-button
+        [label]="inspectLabel"
+        [color]="'secondary'"
+        [icon]="{ name: 'search' }"
+        [link]="inspectLink()"
+      />
+    </div>
+  </div>
+</ui-bento-card>

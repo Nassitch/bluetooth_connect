@@ -1,0 +1,9 @@
+@if (message(); as message) {
+  <p
+    role="alert"
+    [attr.id]="id() ?? null"
+    class="w-full bg-(--danger-light) text-(--danger) rounded-(--round-xxs) font-medium text-sm text-center px-4 py-2 mt-1"
+  >
+    {{ message }}
+  </p>
+}

@@ -1,0 +1,154 @@
+<div
+  class="flex flex-col items-center gap-6"
+  [class]="displayModeStyle().viewport"
+  role="region"
+  aria-roledescription="carrousel"
+  [attr.aria-label]="label()"
+>
+  <div
+    class="relative touch-pan-y"
+    [class]="orientationStyle().frame"
+    [attr.aria-live]="isRunning() ? 'off' : 'polite'"
+    (pointerdown)="onSwipeStart($event)"
+    (pointermove)="onSwipeMove($event)"
+    (pointerup)="onSwipeEnd()"
+    (pointercancel)="dragOffset.set(null)"
+  >
+    @for (slide of slides(); track $index) {
+      @let layout = cardLayouts()[$index];
+      @let isPriority = priority() && $index === 0;
+      <div
+        class="absolute inset-0 ease-out"
+        [class]="
+          dragOffset() === null
+            ? 'transition-[transform,filter,opacity] duration-400'
+            : 'transition-none'
+        "
+        [class.opacity-0]="!layout.visible"
+        role="group"
+        aria-roledescription="diapositive"
+        [attr.aria-label]="$index + 1 + ' sur ' + slides().length"
+        [inert]="!layout.active"
+        [style.transform]="layout.transform"
+        [style.filter]="layout.filter"
+        [style.z-index]="layout.zIndex"
+      >
+        <a
+          class="group block size-full rounded-(--round-s) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--primary)"
+          [routerLink]="slide.link ?? null"
+          draggable="false"
+        >
+          <figure
+            class="relative size-full overflow-hidden rounded-(--round-s) bg-(--black) shadow-xl"
+          >
+            @if (slide.image) {
+              <img
+                [src]="slide.image"
+                [alt]="slide.imageAlt ?? slide.title"
+                [attr.loading]="isPriority ? 'eager' : 'lazy'"
+                [attr.fetchpriority]="isPriority ? 'high' : null"
+                decoding="async"
+                draggable="false"
+                class="absolute inset-0 size-full object-cover select-none"
+              />
+            }
+            @if (orientationStyle().overlay; as overlay) {
+              <div class="absolute inset-0" [class]="overlay" aria-hidden="true"></div>
+            }
+            @if (slide.step) {
+              <span
+                class="absolute top-3 right-4 sm:top-4 sm:right-5 text-5xl sm:text-6xl font-bold leading-none text-(--text-primary) transition-opacity duration-400"
+                aria-hidden="true"
+                [class.opacity-0]="!layout.active"
+              >
+                {{ slide.step }}
+              </span>
+            }
+            <figcaption
+              class="absolute inset-x-0 bottom-0 flex flex-col transition-opacity duration-400"
+              [class]="orientationStyle().caption"
+              [class.opacity-0]="!layout.active"
+            >
+              <div class="flex items-start justify-between gap-6">
+                <span class="font-bold leading-tight" [class]="orientationStyle().title">
+                  {{ slide.title }}
+                </span>
+                @if (slide.link) {
+                  <span class="shrink-0">
+                    <ui-icon [iconName]="'arrow-right'" [size]="'l'" class="block -rotate-45" />
+                  </span>
+                }
+              </div>
+              @if (slide.description) {
+                <p class="leading-snug" [class]="orientationStyle().description">
+                  {{ slide.description }}
+                </p>
+              }
+              @if (slide.details?.length || slide.badge) {
+                <div class="flex flex-wrap items-center justify-between gap-4 mt-2 text-xs">
+                  <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+                    @for (detail of slide.details; track detail.icon) {
+                      <span class="flex items-center gap-1">
+                        <ui-icon [iconName]="detail.icon" [size]="'xs'" />
+                        @if (detail.date) {
+                          <time [uiTime]="detail.date"></time>
+                        } @else {
+                          {{ detail.text }}
+                        }
+                      </span>
+                    }
+                  </div>
+                  @if (slide.badge) {
+                    <ui-badge [text]="slide.badge" [variant]="'auto'" />
+                  }
+                </div>
+              }
+            </figcaption>
+          </figure>
+        </a>
+      </div>
+    }
+  </div>
+
+  @if (hasControls()) {
+    <div class="flex items-center gap-3">
+      <div class="flex items-center">
+        @for (slide of slides(); track $index) {
+          <button
+            type="button"
+            class="flex items-center justify-center min-w-6 h-6 px-0.5 cursor-pointer"
+            [attr.aria-label]="dotLabel(slide, $index)"
+            [attr.aria-current]="$index === activeIndex() ? (slide.step ? 'step' : 'true') : null"
+            (click)="goTo($index)"
+          >
+            <span
+              class="relative overflow-hidden h-1 rounded-full bg-(--text-primary)/20 transition-all"
+              [class]="$index === activeIndex() ? 'w-8' : 'w-3 hover:bg-(--text-primary)/40'"
+            >
+              @if ($index === activeIndex()) {
+                <span
+                  class="absolute inset-0 origin-left bg-(--text-primary) animate-[carousel-progress_linear_forwards] motion-reduce:animate-none"
+                  aria-hidden="true"
+                  [style.animation-duration.ms]="autoplayDelay()"
+                  [style.animation-play-state]="isRunning() ? 'running' : 'paused'"
+                  (animationend)="goToNext()"
+                ></span>
+              }
+            </span>
+          </button>
+        }
+      </div>
+
+      @if (showPlayPause()) {
+        <ui-button
+          class="motion-reduce:hidden"
+          [color]="'secondary-dark'"
+          [label]="stopped() ? labels.carousel.resume : labels.carousel.pause"
+          [icon]="{ name: stopped() ? 'play' : 'pause', color: 'var(--text-primary)' }"
+          [iconOnly]="true"
+          (click)="stopped.set(!stopped())"
+        />
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,242 @@
+.btn {
+  --ease-slide: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-slide: 0.42s;
+  position: relative;
+  overflow: hidden;
+  gap: 0;
+  min-width: fit-content;
+}
+
+.btn.sab {
+  gap: 0;
+}
+
+.btn.sab:hover {
+  opacity: 0.9;
+  transform: scale(1);
+}
+
+.btn.sab:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn.sab:hover:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.sab__arrow,
+.btn__spinner,
+.btn__label,
+.btn__icon,
+.btn__content {
+  will-change: transform, opacity;
+}
+
+.btn__content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn.sib:hover {
+  opacity: 0.9;
+  transform: scale(1);
+}
+
+.btn.sib:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn.sib .btn__content,
+.btn.sib .btn__icon {
+  transition:
+    transform var(--dur-slide) var(--ease-slide),
+    opacity 0.24s ease;
+}
+
+.btn.sib:hover .btn__content {
+  transform: translateX(50%);
+}
+
+.btn.sib:hover .btn__icon {
+  transform: translateX(-50%);
+}
+
+.btn.sib:hover .btn__label {
+  transform: translateX(100%);
+  opacity: 0;
+}
+
+.sab__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  width: 16px;
+  height: 16px;
+  color: currentColor;
+  pointer-events: none;
+  transition:
+    width var(--dur-slide) var(--ease-slide),
+    margin var(--dur-slide) var(--ease-slide),
+    transform var(--dur-slide) var(--ease-slide),
+    opacity 0.28s ease;
+}
+
+.sab__arrow svg {
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  display: block;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.btn.sab .sab__arrow--left {
+  width: 0;
+  opacity: 0;
+  margin-right: 0;
+  transform: translateX(-14px);
+}
+
+.btn.sab .sab__arrow--right {
+  width: 16px;
+  opacity: 1;
+  margin-left: var(--btn-gap);
+  transform: translateX(0);
+}
+
+.btn.sab:hover .sab__arrow--left {
+  width: 16px;
+  opacity: 1;
+  margin-right: var(--btn-gap);
+  transform: translateX(0);
+}
+
+.btn.sab:hover .sab__arrow--right {
+  width: 0;
+  opacity: 0;
+  margin-left: 0;
+  transform: translateX(14px);
+}
+
+.btn.sab.sab--back .sab__arrow--left {
+  width: 16px;
+  opacity: 1;
+  margin-right: var(--btn-gap);
+  transform: translateX(0);
+}
+
+.btn.sab.sab--back .sab__arrow--right {
+  width: 0;
+  opacity: 0;
+  margin-left: 0;
+  transform: translateX(14px);
+}
+
+.btn.sab.sab--back:hover .sab__arrow--left {
+  width: 0;
+  opacity: 0;
+  margin-right: 0;
+  transform: translateX(-14px);
+}
+
+.btn.sab.sab--back:hover .sab__arrow--right {
+  width: 16px;
+  opacity: 1;
+  margin-left: var(--btn-gap);
+  transform: translateX(0);
+}
+
+.btn__spinner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  width: 16px;
+  height: 16px;
+  opacity: 0;
+  transform: translate(-50%, -50%) translateX(-14px);
+  pointer-events: none;
+  transition:
+    transform var(--dur-slide) var(--ease-slide),
+    opacity 0.28s ease;
+}
+
+.btn--loading .btn__spinner {
+  opacity: 1;
+  transform: translate(-50%, -50%) translateX(0);
+}
+
+.btn__label {
+  display: inline-block;
+  white-space: nowrap;
+  transition:
+    transform var(--dur-slide) var(--ease-slide),
+    opacity 0.28s ease;
+}
+
+.btn--loading .btn__label {
+  transform: translateX(28px);
+  opacity: 0;
+}
+
+.btn__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  transition:
+    opacity 0.24s ease,
+    transform 0.32s ease;
+}
+
+.btn__icon--left {
+  margin-right: var(--btn-gap);
+}
+
+.btn__icon--right {
+  margin-left: var(--btn-gap);
+}
+
+.btn--loading .btn__icon,
+.btn--loading .sab__arrow {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+.btn--loading .btn__icon--left,
+.btn--loading .sab__arrow--left {
+  transform: translateX(-14px) !important;
+}
+
+.btn--loading .btn__icon--right,
+.btn--loading .sab__arrow--right {
+  transform: translateX(14px) !important;
+}
+
+.btn--loading {
+  min-width: fit-content;
+}
+
+.btn.icon-only .btn__spinner {
+  transform: translate(-50%, -50%) scale(0.6);
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.btn.icon-only.btn--loading .btn__spinner {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.btn.icon-only.btn--loading .btn__icon {
+  transform: scale(0.6) !important;
+}
+

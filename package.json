@@ -1,0 +1,39 @@
+{
+  "name": "bluetooth-connect",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "client",
+    "packages/shared",
+    "packages/shared/core",
+    "packages/shared/ui"
+  ],
+  "scripts": {
+    "setup": "npm install && npm run core:build",
+    "setup:linux": "sudo apt install -y pkg-config libwebkit2gtk-4.1-dev libgtk-3-dev libsoup-3.0-dev librsvg2-dev libayatana-appindicator3-dev libxdo-dev libssl-dev",
+    "setup:windows": "sudo apt install -y clang lld llvm nsis && rustup target add x86_64-pc-windows-msvc && cargo install cargo-xwin --locked",
+    "dev": "tauri dev",
+    "dev:client": "npm run client:start",
+    "dev:windows": "node scripts/windows/run.mjs dev",
+    "check": "npm run check:rust && npm run check:client",
+    "check:rust": "cargo check -p bluetooth-core -p bluetooth-cli",
+    "check:app": "cargo check -p bluetooth-app",
+    "check:windows": "CC_x86_64_pc_windows_gnu=gcc AR_x86_64_pc_windows_gnu=ar cargo check -p bluetooth-core --target x86_64-pc-windows-gnu",
+    "check:client": "npm run client:build",
+    "build": "tauri build",
+    "build:debug": "tauri build --debug",
+    "build:windows": "node scripts/windows/run.mjs build",
+    "test:rust": "cargo test --workspace",
+    "test:client": "npm run test --workspace client -- --watch=false",
+    "tauri": "tauri",
+    "core:build": "npm run build -w @crepuscule/core",
+    "client:start": "npm run start --workspace client",
+    "client:build": "npm run build --workspace client"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.0",
+    "tailwindcss": "^4.3.3",
+    "@tailwindcss/postcss": "^4.3.3",
+    "postcss": "^8.5.28"
+  }
+}

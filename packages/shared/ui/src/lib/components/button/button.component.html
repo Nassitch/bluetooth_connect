@@ -1,0 +1,97 @@
+@if (link(); as target) {
+  <a
+    [routerLink]="target"
+    [queryParams]="queryParams()"
+    [class]="classes()"
+    [attr.aria-label]="ariaLabel()"
+    [uiTooltip]="effectiveTooltip() || ''"
+    [tooltipPosition]="tooltipPosition()"
+    [tooltipDelay]="tooltipDelay()"
+  >
+    <ng-container [ngTemplateOutlet]="content" />
+  </a>
+} @else {
+  <button
+    [type]="type()"
+    [class]="classes()"
+    [disabled]="isInactive()"
+    [attr.aria-label]="ariaLabel() || effectiveLabel()"
+    [attr.aria-expanded]="ariaExpanded() ?? null"
+    [attr.aria-pressed]="ariaPressed() ?? null"
+    [attr.aria-haspopup]="ariaHasPopup() ?? null"
+    [uiTooltip]="effectiveTooltip() || ''"
+    [tooltipPosition]="tooltipPosition()"
+    [tooltipDelay]="tooltipDelay()"
+    (click)="handleClick($event)"
+  >
+    <ng-container [ngTemplateOutlet]="content" />
+  </button>
+}
+
+<ng-template #content>
+  @let sIcon = slideIconConfig();
+  @let icon = effectiveIconConfig();
+
+  <span class="btn__spinner" aria-hidden="true">
+    <ui-spinner [color]="'secondary'" [size]="'s'" />
+  </span>
+
+  @if (isSlideMode() && sIcon) {
+    <span class="sab__arrow sab__arrow--left" aria-hidden="true">
+      <ui-icon
+        [iconName]="sIcon.name"
+        [size]="sIcon.size!"
+        [color]="sIcon.color!"
+        [custom]="sIcon.custom!"
+      />
+    </span>
+    <span class="btn__label">{{ effectiveLabel() }}</span>
+    <span class="sab__arrow sab__arrow--right" aria-hidden="true">
+      <ui-icon
+        [iconName]="sIcon.name"
+        [size]="sIcon.size!"
+        [color]="sIcon.color!"
+        [custom]="sIcon.custom!"
+      />
+    </span>
+  } @else if (isSlideMode()) {
+    <span class="btn__label">{{ effectiveLabel() }}</span>
+  } @else if (effectiveIconOnly() && icon) {
+    <span class="btn__icon" [class.btn__icon--hidden]="loading()">
+      <ui-icon
+        [iconName]="icon.name"
+        [size]="icon.size!"
+        [color]="icon.color!"
+        [custom]="icon.custom!"
+      />
+    </span>
+  } @else {
+    <span class="btn__content">
+      @if (icon && icon.position === 'left') {
+        <span class="btn__icon btn__icon--left" [class.btn__icon--hidden]="loading()">
+          <ui-icon
+            [iconName]="icon.name"
+            [size]="icon.size!"
+            [color]="icon.color!"
+            [custom]="icon.custom!"
+          />
+        </span>
+      }
+
+      @if (effectiveLabel() !== '') {
+        <span class="btn__label">{{ effectiveLabel() }}</span>
+      }
+
+      @if (icon && icon.position === 'right') {
+        <span class="btn__icon btn__icon--right" [class.btn__icon--hidden]="loading()">
+          <ui-icon
+            [iconName]="icon.name"
+            [size]="icon.size!"
+            [color]="icon.color!"
+            [custom]="icon.custom!"
+          />
+        </span>
+      }
+    </span>
+  }
+</ng-template>

@@ -1,0 +1,27 @@
+<div
+  class="flex h-3 w-full gap-1 overflow-hidden rounded-(--round-s) bg-(--background)"
+  role="img"
+  [attr.aria-label]="ariaLabel()"
+>
+  @for (part of parts(); track part.key) {
+    <span
+      class="h-full rounded-full transition-[width] duration-700"
+      [class]="toneClasses[part.tone].fill"
+      [style.width.%]="part.percent"
+    ></span>
+  }
+</div>
+
+<ul class="flex flex-col gap-3">
+  @for (segment of segments(); track segment.key) {
+    <li class="flex items-center gap-3 text-base text-(--text-primary)">
+      <span
+        aria-hidden="true"
+        class="size-3 shrink-0 rounded-full"
+        [class]="toneClasses[segment.tone].fill"
+      ></span>
+      <span class="flex-1">{{ segment.label }}</span>
+      <span class="text-lg font-bold">{{ segment.display ?? segment.value }}</span>
+    </li>
+  }
+</ul>

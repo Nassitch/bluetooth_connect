@@ -1,0 +1,104 @@
+<section class="page">
+  <bc-page-header [title]="title()" [subtitle]="labels.subtitle">
+    <div class="flex flex-wrap gap-2">
+      <ui-button
+        [label]="labels.back"
+        [color]="'secondary'"
+        [icon]="{ name: 'arrow-left' }"
+        [link]="devicesLink"
+      />
+      <ui-button
+        [label]="labels.reinspect"
+        [icon]="{ name: 'refresh' }"
+        [loading]="details.isLoading()"
+        (click)="inspect()"
+      />
+    </div>
+  </bc-page-header>
+
+  @if (details.error(); as error) {
+    <ui-empty-state
+      [title]="labels.error"
+      [description]="error.message"
+      [buttonText]="labels.retry"
+      (buttonClick)="inspect()"
+    />
+  } @else if (details.hasValue()) {
+    <div class="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <ui-bento-card class="h-full" [title]="labels.identity">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          @for (fact of facts(); track fact.label) {
+            <ui-info-field [label]="fact.label" [value]="fact.value" />
+          }
+        </div>
+      </ui-bento-card>
+      <bc-device-preferences-card
+        [address]="details.value().address"
+        [alias]="details.value().alias"
+        [favorite]="details.value().favorite"
+        (saved)="applyPreference($event)"
+      />
+    </div>
+
+    @if (details.value().warnings.length) {
+      <ui-bento-card [title]="labels.warnings">
+        <ul class="flex list-disc flex-col gap-1 pl-5 text-sm text-(--text-secondary)">
+          @for (warning of details.value().warnings; track $index) {
+            <li>{{ warning }}</li>
+          }
+        </ul>
+      </ui-bento-card>
+    }
+
+    <h2 class="text-lg font-bold text-(--text-primary)">{{ labels.sdp }}</h2>
+    <div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,28rem),1fr))] gap-4">
+      @for (record of details.value().sdpRecords; track $index) {
+        <bc-sdp-record-card [record]="record" />
+      } @empty {
+        <p class="text-sm text-(--text-secondary)">{{ labels.noSdp }}</p>
+      }
+    </div>
+
+    <h2 class="text-lg font-bold text-(--text-primary)">{{ labels.gatt }}</h2>
+    <div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,28rem),1fr))] gap-4">
+      @for (service of details.value().gattServices; track $index) {
+        <bc-gatt-service-card [service]="service" />
+      } @empty {
+        <p class="text-sm text-(--text-secondary)">{{ labels.noGatt }}</p>
+      }
+    </div>
+
+    @if (details.value().properties.length) {
+      <ui-bento-card [title]="labels.properties" [table]="true">
+        <div class="overflow-x-auto">
+          <ui-table>
+            <tr table-header>
+              <th uiTableHeaderCell>Source</th>
+              <th uiTableHeaderCell>Propriété</th>
+              <th uiTableHeaderCell>Valeur</th>
+            </tr>
+            @for (property of details.value().properties; track $index) {
+              <tr table-body>
+                <td uiTableCell>{{ property.source }}</td>
+                <td uiTableCell>
+                  <div class="flex flex-col gap-0.5">
+                    <span>{{ property.label ?? property.key }}</span>
+                    @if (property.label) {
+                      <span class="text-(--text-secondary)" [class]="monospaceClass">{{ property.key }}</span>
+                    }
+                  </div>
+                </td>
+                <td uiTableCell><span [class]="monospaceClass">{{ property.value }}</span></td>
+              </tr>
+            }
+          </ui-table>
+        </div>
+      </ui-bento-card>
+    }
+  } @else {
+    <div class="flex flex-col items-center gap-4 py-16 text-(--text-secondary)">
+      <ui-spinner [size]="'l'" />
+      <p class="text-sm">{{ labels.loading }}</p>
+    </div>
+  }
+</section>

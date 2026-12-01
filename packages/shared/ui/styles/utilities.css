@@ -1,0 +1,91 @@
+.e-primary {
+  background-color: var(--primary);
+  color: var(--white);
+}
+
+.e-accent {
+  background-color: var(--accent);
+  color: var(--black);
+}
+
+.e-secondary {
+  color: var(--primary-text);
+  background-color: var(--primary-light);
+  border-color: var(--primary);
+  border-width: 1px;
+  border-style: solid;
+}
+
+.e-secondary-dark {
+  color: var(--text-primary);
+  background-color: var(--gray-glace-light);
+  border-color: var(--glace-light);
+  border-width: 1px;
+  border-style: solid;
+}
+
+.e-success {
+  color: var(--success);
+  background-color: var(--success-light);
+}
+
+.e-info {
+  color: var(--info);
+  background-color: var(--info-light);
+}
+
+.e-warning {
+  color: var(--warning);
+  background-color: var(--warning-light);
+}
+
+.e-danger {
+  color: var(--danger);
+  background-color: var(--danger-light);
+}
+
+.e-red-300 {
+  background-color: var(--red-300);
+}
+
+.e-yellow-300 {
+  background-color: var(--yellow-300);
+}
+
+.e-green-300 {
+  background-color: var(--green-300);
+}
+
+.background-opacity,
+.background-opacity-layer::before,
+.bar-frosted::before {
+  backdrop-filter: blur(4px);
+}
+
+.background-opacity,
+.background-opacity-layer::before {
+  background-color: color-mix(in srgb, var(--text-inverse) 82%, transparent);
+}
+
+.background-opacity-layer::before,
+.bar-frosted::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.bar-frosted::before {
+  background-color: color-mix(in srgb, var(--background-light) 82%, transparent);
+  background-image: linear-gradient(var(--bar-tint, transparent), var(--bar-tint, transparent));
+}
+
+.bar-frosted-primary-light {
+  --bar-tint: var(--primary-light);
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+}

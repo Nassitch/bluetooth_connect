@@ -1,0 +1,42 @@
+[
+  {
+    "id": "a49d4fc2-1996-46f1-b513-dbaab44f8165",
+    "title": "Quelle est la différence entre une déclaration préalable et un permis de construire ?",
+    "content": "La déclaration préalable (DP) est requise pour les travaux de faible importance : extension inférieure à 40 m², abri de jardin, clôture, terrasse, carport ou panneau solaire. Le permis de construire (PC) est obligatoire pour les projets plus conséquents dépassant 20 m² de surface de plancher ou créant une nouvelle construction. En cas de doute, nous analysons votre projet et vous orientons vers la bonne procédure."
+  },
+  {
+    "id": "e6b8dfd4-1a34-46be-af18-700cbb765962",
+    "title": "Comment savoir si mon projet est conforme au PLU de ma commune ?",
+    "content": "Le Plan Local d'Urbanisme (PLU) définit les règles applicables à votre terrain : hauteur maximale, emprise au sol, distances par rapport aux voisins, aspect extérieur, etc. Notre service d'analyse PLU vérifie en quelques minutes la faisabilité de votre projet avant toute démarche, vous évitant un refus en mairie."
+  },
+  {
+    "id": "54cbcd50-8e83-4d7a-be44-35964510140b",
+    "title": "Quels documents sont nécessaires pour constituer mon dossier ?",
+    "content": "Un dossier complet comprend généralement : le formulaire CERFA correspondant à votre type de travaux, un plan de situation du terrain, un plan de masse coté, des photos de l'existant et du terrain, ainsi qu'une notice descriptive du projet. Selon la nature des travaux, des pièces complémentaires peuvent être demandées (coupes, façades, insertion paysagère)."
+  },
+  {
+    "id": "cd0d0ab7-0be2-4ca8-a260-572a19efe2ca",
+    "title": "Combien de temps faut-il pour obtenir une autorisation d'urbanisme ?",
+    "content": "Le délai d'instruction légal est d'un mois pour une déclaration préalable et de deux mois pour un permis de construire à compter du dépôt d'un dossier complet en mairie. Ces délais peuvent être prolongés si votre terrain est situé en zone protégée (ABF, site classé, etc.). Un dossier bien constitué dès le départ évite les demandes de pièces complémentaires qui suspendent ces délais."
+  },
+  {
+    "id": "927505b8-e55e-4217-9117-116803cbf020",
+    "title": "Que se passe-t-il si mes travaux sont déjà réalisés sans autorisation ?",
+    "content": "Des travaux réalisés sans autorisation peuvent faire l'objet d'une mise en demeure, d'une amende ou d'une obligation de démolition. Il est possible de régulariser votre situation en déposant une demande d'autorisation a posteriori, à condition que les travaux soient conformes aux règles d'urbanisme en vigueur. Nous vous accompagnons dans cette démarche de régularisation."
+  },
+  {
+    "id": "5dd4c418-1bc6-4ab4-a92c-cff5d0971528",
+    "title": "Mon projet concerne une piscine, un abri de jardin ou un carport. Suis-je concerné ?",
+    "content": "Oui. Ces projets sont soumis à autorisation selon leur surface et leur hauteur. Une piscine de plus de 10 m² nécessite une déclaration préalable ; au-delà de 100 m², un permis de construire est requis. Un abri de jardin ou un carport de plus de 5 m² doit également être déclaré. Nos formulaires guidés vous permettent de constituer votre dossier en moins de 30 minutes."
+  },
+  {
+    "id": "dda9c84c-62a3-4b26-8b4a-4b05fae43648",
+    "title": "Comment se déroule le dépôt du dossier en mairie ?",
+    "content": "Une fois votre dossier finalisé, vous pouvez le déposer en mairie soit en version papier (en général 4 exemplaires), soit en ligne via le guichet numérique de la mairie si disponible. La mairie dispose d'un délai de 15 jours pour vous notifier un récépissé et vous informer de l'éventuelle complétude de votre dossier. En cas de pièces manquantes, vous avez 3 mois pour les fournir."
+  },
+  {
+    "id": "21d15330-93a3-4d2f-94d6-26d8cfb927b5",
+    "title": "Peut-on commencer les travaux dès l'obtention du permis ?",
+    "content": "Non. Après l'obtention de votre autorisation, vous devez respecter un délai de recours des tiers de 2 mois à compter de l'affichage de votre permis sur le terrain. L'affichage doit être visible depuis la voie publique et maintenu pendant toute la durée du chantier. La déclaration d'ouverture de chantier (DOC) doit également être déposée en mairie avant le démarrage des travaux."
+  }
+]

@@ -1,0 +1,5 @@
+[
+  { "label": "Utilisateurs", "url": "/design-system", "icon": "user" },
+  { "label": "Documents", "url": "/design-system", "icon": "folder" },
+  { "label": "Facture.pdf", "icon": "file" }
+]

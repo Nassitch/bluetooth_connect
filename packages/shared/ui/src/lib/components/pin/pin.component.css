@@ -1,0 +1,38 @@
+.otp-container {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+.otp-input {
+  width: 48px;
+  height: 48px;
+  border-style: solid;
+  border-width: 1px;
+  border-radius: var(--round-xs);
+  text-align: center;
+  font-size: 18px;
+  font-weight: 400;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.otp-input:focus {
+  border-color: var(--glace-light);
+  box-shadow:
+    0 0 0 3px var(--primary-light),
+    0 1px 2px var(--primary);
+}
+
+.otp-input.light {
+  color: var(--text-primary);
+  border-color: var(--glace-light);
+  background-color: var(--gray-glace-light);
+}
+
+.otp-input.dark {
+  border-color: #4b5563;
+  background-color: rgba(30, 41, 59, 0.3);
+  color: white;
+}

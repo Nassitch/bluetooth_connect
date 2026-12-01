@@ -1,0 +1,79 @@
+{
+  "name": "@crepuscule/ui",
+  "version": "0.1.0",
+  "description": "Composants Angular génériques, styles et icônes partagés entre projets",
+  "private": true,
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    "./styles/*": "./styles/*",
+    "./assets/*": "./assets/*"
+  },
+  "scripts": {
+    "icons": "node scripts/generate-icon-sprite.mjs",
+    "prebuild": "npm run icons",
+    "build": "ng build ui",
+    "watch": "ng build ui --configuration development --watch",
+    "prestart": "npm run icons",
+    "start": "ng serve showcase",
+    "build:showcase": "ng build showcase",
+    "test": "ng test ui --watch=false",
+    "clean": "rm -rf dist dist-showcase",
+    "pack:check": "npm run build && cd dist && npm pack --dry-run"
+  },
+  "keywords": [
+    "angular",
+    "ui",
+    "components",
+    "tailwind"
+  ],
+  "author": "",
+  "license": "UNLICENSED",
+  "peerDependencies": {
+    "@angular/common": "^22.1.0",
+    "@angular/core": "^22.1.0",
+    "@angular/forms": "^22.1.0",
+    "@angular/platform-browser": "^22.1.0",
+    "@angular/router": "^22.1.0",
+    "pdfjs-dist": "^6.4.0",
+    "rxjs": "^7.8.0"
+  },
+  "dependencies": {
+    "@crepuscule/core": "^0.1.0",
+    "tslib": "^2.8.1"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.1.8",
+    "@angular/cli": "^22.1.8",
+    "@angular/common": "^22.1.7",
+    "@angular/compiler": "^22.1.7",
+    "@angular/compiler-cli": "^22.1.7",
+    "@angular/core": "^22.1.7",
+    "@angular/forms": "^22.1.7",
+    "@angular/platform-browser": "^22.1.7",
+    "@angular/router": "^22.1.7",
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/jasmine": "~5.1.0",
+    "jasmine-core": "~5.7.0",
+    "karma": "~6.4.0",
+    "karma-chrome-launcher": "~3.2.0",
+    "karma-coverage": "~2.2.0",
+    "karma-jasmine": "~5.1.0",
+    "karma-jasmine-html-reporter": "~2.1.0",
+    "ng-packagr": "^22.1.0",
+    "pdfjs-dist": "^6.4.299",
+    "postcss": "^8.5.28",
+    "rxjs": "^7.8.2",
+    "tailwindcss": "^4.3.3",
+    "typescript": "~6.0.3"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/Nassitch/mon_dossier_permis.git",
+    "directory": "packages/ui"
+  }
+}

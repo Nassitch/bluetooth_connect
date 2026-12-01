@@ -1,0 +1,11 @@
+.text-reveal-letter {
+  animation-name: text-reveal-rise;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-reveal-letter {
+    animation: none;
+  }
+}

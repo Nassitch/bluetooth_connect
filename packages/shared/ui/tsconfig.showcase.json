@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc/showcase",
+    "types": [],
+    "paths": {
+      "@crepuscule/ui": ["./src/public-api.ts"]
+    }
+  },
+  "files": ["showcase/src/main.ts"]
+}

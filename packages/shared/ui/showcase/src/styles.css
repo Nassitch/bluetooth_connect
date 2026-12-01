@@ -1,0 +1,8 @@
+@import 'tailwindcss';
+@import '../../styles/ui.css';
+
+@source '../../src';
+
+body {
+  background: var(--secondary);
+}

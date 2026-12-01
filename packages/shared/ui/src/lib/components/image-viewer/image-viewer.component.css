@@ -1,0 +1,26 @@
+.image-viewer-enter,
+.image-viewer-leave {
+  animation-duration: 400ms;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  animation-fill-mode: both;
+}
+
+.image-viewer-enter {
+  animation-name: image-viewer-enter;
+}
+
+.image-viewer-leave {
+  animation-name: image-viewer-leave;
+}
+
+@keyframes image-viewer-enter {
+  from {
+    translate: calc(var(--slide-direction) * 100%) 0;
+  }
+}
+
+@keyframes image-viewer-leave {
+  to {
+    translate: calc(var(--slide-direction) * -100%) 0;
+  }
+}

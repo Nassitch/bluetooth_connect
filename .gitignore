@@ -1,0 +1,8 @@
+target/
+node_modules/
+dist/
+.angular/
+crates/bluetooth-app/gen/
+*.sqlite
+.idea/
+.serena/

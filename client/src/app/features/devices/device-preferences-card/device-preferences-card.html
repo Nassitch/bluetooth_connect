@@ -1,0 +1,29 @@
+<ui-bento-card class="h-full" [title]="title">
+  <div class="flex flex-col gap-6">
+    <div class="flex flex-col gap-1">
+      <ui-input [label]="aliasLabel" [ngModel]="aliasDraft()" (ngModelChange)="aliasDraft.set($event)" />
+      <p class="text-xs" [class]="invalid() ? 'text-(--danger)' : 'text-(--text-secondary)'">{{ aliasHint }}</p>
+    </div>
+
+    <div class="flex items-center justify-between gap-6">
+      <div class="flex flex-col gap-1">
+        <p class="text-sm font-medium text-(--text-primary)" [id]="favoriteLabelId">{{ favoriteLabel }}</p>
+        <p class="text-xs text-(--text-secondary)">{{ favoriteDescription }}</p>
+      </div>
+      <ui-switch
+        [ariaLabelledby]="favoriteLabelId"
+        [ngModel]="favoriteDraft()"
+        (ngModelChange)="favoriteDraft.set($event)"
+      />
+    </div>
+
+    <div class="flex justify-end">
+      <ui-button
+        [label]="saveLabel"
+        [loading]="saving()"
+        [disabled]="invalid()"
+        (click)="save()"
+      />
+    </div>
+  </div>
+</ui-bento-card>

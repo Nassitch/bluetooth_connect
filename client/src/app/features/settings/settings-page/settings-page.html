@@ -1,0 +1,54 @@
+<section class="page">
+  <bc-page-header
+    [title]="'Réglages'"
+    [subtitle]="'Réglages propres à cet appareil, stockés dans sa base SQLite.'"
+  />
+
+  @if (settings.error(); as error) {
+    <ui-empty-state
+      [title]="'Réglages indisponibles'"
+      [description]="error.message"
+      [buttonText]="'Réessayer'"
+      (buttonClick)="settings.reload()"
+    />
+  } @else if (settings.hasValue()) {
+    <div class="flex max-w-2xl flex-col gap-4">
+      @for (group of groups(); track group.section) {
+        <ui-bento-card [title]="group.title">
+          <div class="flex flex-col gap-6">
+            @for (view of group.views; track view.key) {
+              @if (view.bounds; as bounds) {
+                <div class="flex flex-col gap-1">
+                  <ui-input-number
+                    [label]="view.label"
+                    [min]="bounds.minimum"
+                    [max]="bounds.maximum"
+                    [ngModel]="view.numericValue"
+                    (ngModelChange)="save(view.key, $event)"
+                  />
+                  <p class="text-xs text-(--text-secondary)">{{ view.description }}</p>
+                </div>
+              } @else {
+                <div class="flex items-center justify-between gap-6">
+                  <div class="flex flex-col gap-1">
+                    <p class="text-sm font-medium text-(--text-primary)" [id]="view.labelId">{{ view.label }}</p>
+                    <p class="text-xs text-(--text-secondary)">{{ view.description }}</p>
+                  </div>
+                  <ui-switch
+                    [ariaLabelledby]="view.labelId"
+                    [ngModel]="view.enabled"
+                    (ngModelChange)="save(view.key, $event)"
+                  />
+                </div>
+              }
+            }
+          </div>
+        </ui-bento-card>
+      }
+    </div>
+  } @else {
+    <div class="flex justify-center py-16">
+      <ui-spinner [size]="'l'" />
+    </div>
+  }
+</section>

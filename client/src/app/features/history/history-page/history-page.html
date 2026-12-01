@@ -1,0 +1,74 @@
+<section class="page">
+  <bc-page-header
+    [title]="'Historique'"
+    [subtitle]="'Appareils mémorisés dans la base locale de cet appareil.'"
+  />
+
+  @if (knownDevices.error(); as error) {
+    <ui-empty-state
+      [title]="'Historique indisponible'"
+      [description]="error.message"
+      [buttonText]="'Réessayer'"
+      (buttonClick)="knownDevices.reload()"
+    />
+  } @else if (knownDevices.isLoading()) {
+    <div class="flex justify-center py-16">
+      <ui-spinner [size]="'l'" />
+    </div>
+  } @else if (selectedDevice(); as device) {
+    <ui-tabs [tabs]="tabs()" [activeTabId]="device.address" (tabChange)="select($event)" />
+
+    <ui-bento-card [title]="device.name ?? device.address">
+      <div class="grid grid-cols-2 gap-6 md:grid-cols-4">
+        <ui-key-figure [label]="'Premier relevé'" [value]="device.firstSeen | fullDateTime" />
+        <ui-key-figure [label]="'Dernier relevé'" [value]="device.lastSeen | fullDateTime" />
+        <ui-key-figure [label]="'Relevés'" [value]="device.observationCount" />
+        <ui-key-figure
+          [label]="'Dernière batterie'"
+          [value]="formatPercent(device.lastBattery)"
+        />
+      </div>
+    </ui-bento-card>
+
+    @if (observations.error(); as error) {
+      <ui-empty-state
+        [title]="'Relevés indisponibles'"
+        [description]="error.message"
+        [buttonText]="'Réessayer'"
+        (buttonClick)="observations.reload()"
+      />
+    } @else if (observations.hasValue()) {
+      <ui-bento-card [title]="'Relevés'" [table]="true">
+        <ui-table>
+          <tr table-header>
+            <th uiTableHeaderCell>Date</th>
+            <th uiTableHeaderCell>État</th>
+            <th uiTableHeaderCell [align]="'end'">Batterie</th>
+            <th uiTableHeaderCell [align]="'end'">Gauche</th>
+            <th uiTableHeaderCell [align]="'end'">Droit</th>
+            <th uiTableHeaderCell [align]="'end'">Boîtier</th>
+            <th uiTableHeaderCell [align]="'end'">Signal</th>
+          </tr>
+          @for (observation of observations.value(); track observation.seenAt) {
+            <tr table-body>
+              <td uiTableCell>{{ observation.seenAt | fullDateTime }}</td>
+              <td uiTableCell>{{ observation.connected ? 'Connecté' : 'Déconnecté' }}</td>
+              <td uiTableCell [align]="'end'">{{ formatPercent(observation.battery) }}</td>
+              <td uiTableCell [align]="'end'">{{ formatPercent(observation.batteryLeft) }}</td>
+              <td uiTableCell [align]="'end'">{{ formatPercent(observation.batteryRight) }}</td>
+              <td uiTableCell [align]="'end'">{{ formatPercent(observation.batteryCase) }}</td>
+              <td uiTableCell [align]="'end'">{{ observation.rssi ?? unknownValue }}</td>
+            </tr>
+          }
+        </ui-table>
+      </ui-bento-card>
+    }
+  } @else {
+    <ui-empty-state
+      [title]="'Aucun appareil mémorisé'"
+      [description]="'Lancez un scan pour enregistrer vos appareils dans la base locale.'"
+      [buttonText]="'Aller aux appareils'"
+      (buttonClick)="openDevices()"
+    />
+  }
+</section>

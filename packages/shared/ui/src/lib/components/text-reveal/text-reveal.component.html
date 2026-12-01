@@ -1,0 +1,19 @@
+<span class="sr-only">{{ label() }}</span>
+<span aria-hidden="true">
+  @for (word of words(); track $index) {
+    <span
+      class="inline-block whitespace-nowrap overflow-hidden -my-[0.15em] py-[0.15em] align-bottom"
+    >
+      @for (letter of word.letters; track letter.index) {
+        <span
+          class="text-reveal-letter inline-block"
+          [class]="letter.className"
+          [style.animation-delay.ms]="delay() + letter.index * stagger()"
+          [style.animation-duration.ms]="letterDuration()"
+          >{{ letter.char }}</span
+        >
+      }
+    </span>
+    {{ $last ? '' : ' ' }}
+  }
+</span>

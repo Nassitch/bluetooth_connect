@@ -1,0 +1,49 @@
+@if (isVisible()) {
+  <div
+    [class]="overlayClasses()"
+    animate.leave="closing"
+    (click)="onBackdropClick($event)"
+    (keydown)="onEscapeKey($event)"
+  >
+    <div
+      [class]="containerClasses()"
+      role="dialog"
+      aria-modal="true"
+      tabindex="-1"
+      [attr.aria-labelledby]="title() ? titleId : null"
+    >
+      @if (title() || showCloseButton()) {
+        <div [class]="headerClasses()">
+          @if (title()) {
+            <h3 [id]="titleId" class="text-lg font-semibold text-(--text-primary)">
+              {{ title() }}
+            </h3>
+          }
+
+          @if (showCloseButton()) {
+            <button
+              type="button"
+              class="flex rounded-(--round-m) p-1.5 cursor-pointer transition-all duration-200 hover:bg-(--glace-light) focus-visible:outline-2 focus-visible:outline-(--primary)"
+              [attr.aria-label]="labels.common.close"
+              (click)="handleClose()"
+            >
+              <ui-icon [iconName]="'cancel'" [size]="'m'" />
+            </button>
+          }
+        </div>
+      }
+
+      <div [class]="bodyClasses()">
+        <div [class]="contentClasses()">
+          <ng-content></ng-content>
+        </div>
+      </div>
+
+      @if (showActions()) {
+        <div [class]="footerClasses()">
+          <ng-content select="[slot=actions]"></ng-content>
+        </div>
+      }
+    </div>
+  </div>
+}

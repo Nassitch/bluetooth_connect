@@ -1,0 +1,22 @@
+pub const ADDRESS_LENGTH: usize = 6;
+pub const ADDRESS_HEX_LENGTH: usize = ADDRESS_LENGTH * 2;
+pub const ADDRESS_SEPARATORS: [char; 2] = [':', '-'];
+pub const ADDRESS_DISPLAY_SEPARATOR: &str = ":";
+pub const ADDRESS_COMPACT_SEPARATOR: &str = "";
+pub const U64_LENGTH: usize = 8;
+pub const HEX_RADIX: u32 = 16;
+pub const UNKNOWN_DEVICE_NAME: &str = "Appareil inconnu";
+pub const TRANSPORT_CLASSIC_CODE: &str = "classic";
+pub const TRANSPORT_LOW_ENERGY_CODE: &str = "le";
+pub const WARNING_SEPARATOR: &str = " : ";
+
+pub const PROPERTY_BROADCAST: &str = "broadcast";
+pub const PROPERTY_READ: &str = "read";
+pub const PROPERTY_WRITE_WITHOUT_RESPONSE: &str = "write-without-response";
+pub const PROPERTY_WRITE: &str = "write";
+pub const PROPERTY_NOTIFY: &str = "notify";
+pub const PROPERTY_INDICATE: &str = "indicate";
+pub const PROPERTY_AUTHENTICATED_SIGNED_WRITES: &str = "authenticated-signed-writes";
+pub const PROPERTY_EXTENDED_PROPERTIES: &str = "extended-properties";
+pub const PROPERTY_RELIABLE_WRITE: &str = "reliable-write";
+pub const PROPERTY_WRITABLE_AUXILIARIES: &str = "writable-auxiliaries";

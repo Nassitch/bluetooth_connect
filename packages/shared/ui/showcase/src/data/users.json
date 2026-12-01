@@ -1,0 +1,90 @@
+[
+  {
+    "id": "1",
+    "firstName": "Jean",
+    "lastName": "Dupont",
+    "email": "jean@example.com",
+    "role": "Admin",
+    "status": "Actif"
+  },
+  {
+    "id": "2",
+    "firstName": "Marie",
+    "lastName": "Martin",
+    "email": "marie@example.com",
+    "role": "User",
+    "status": "Actif"
+  },
+  {
+    "id": "3",
+    "firstName": "Pierre",
+    "lastName": "Durand",
+    "email": "pierre@example.com",
+    "role": "User",
+    "status": "Inactif"
+  },
+  {
+    "id": "4",
+    "firstName": "Sophie",
+    "lastName": "Bernard",
+    "email": "sophie@example.com",
+    "role": "Admin",
+    "status": "Actif"
+  },
+  {
+    "id": "5",
+    "firstName": "Luc",
+    "lastName": "Petit",
+    "email": "luc@example.com",
+    "role": "User",
+    "status": "Actif"
+  },
+  {
+    "id": "6",
+    "firstName": "Jean",
+    "lastName": "Dupont",
+    "email": "jean@example.com",
+    "role": "Admin",
+    "status": "Actif"
+  },
+  {
+    "id": "7",
+    "firstName": "Marie",
+    "lastName": "Martin",
+    "email": "marie@example.com",
+    "role": "User",
+    "status": "Actif"
+  },
+  {
+    "id": "8",
+    "firstName": "Pierre",
+    "lastName": "Durand",
+    "email": "pierre@example.com",
+    "role": "User",
+    "status": "Inactif"
+  },
+  {
+    "id": "9",
+    "firstName": "Sophie",
+    "lastName": "Bernard",
+    "email": "sophie@example.com",
+    "role": "Admin",
+    "status": "Actif"
+  },
+  {
+    "id": "10",
+    "firstName": "Luc",
+    "lastName": "Petit",
+    "email": "luc@example.com",
+    "role": "User",
+    "status": "Actif"
+  },
+  {
+    "id": "11",
+    "firstName": "Sophie",
+    "lastName": "Bernard",
+    "email": "sophie@example.com",
+    "role": "Admin",
+    "status": "Actif"
+  }
+]

@@ -1,0 +1,57 @@
+<div class="input-text">
+  <label
+    class="input-label text-(--text-primary)"
+    [for]="ids.fieldId()"
+  >
+    {{ label() }}{{ required() ? ' *' : '' }}
+    @if (tooltip(); as text) {
+      <ui-info-tooltip [text]="text" [size]="'xs'" />
+    }
+  </label>
+  <div class="flex w-full max-w-36 items-stretch">
+    <input
+      type="text"
+      inputmode="decimal"
+      size="3"
+      [class]="fieldClasses"
+      [attr.aria-invalid]="hasError()"
+      [attr.aria-describedby]="hasError() ? ids.errorId() : null"
+      [id]="ids.fieldId()"
+      [placeholder]="placeholder()"
+      [value]="inputValue()"
+      [disabled]="disable || disabled()"
+      (input)="onInput($event)"
+      (blur)="onBlur()"
+      (keydown)="onKeyDown($event)"
+    />
+    <button
+      type="button"
+      [disabled]="isDecrementDisabled()"
+      (pointerdown)="onStepPress($event, -1)"
+      (pointerup)="stopRepeat()"
+      (pointerleave)="stopRepeat()"
+      (pointercancel)="stopRepeat()"
+      (contextmenu)="$event.preventDefault()"
+      (click)="onStepClick($event, -1)"
+      [class]="decrementClasses"
+      [attr.aria-label]="labels.common.decrement"
+    >
+      <ui-icon [iconName]="'minus'" [size]="'xs'" [color]="'var(--text-primary)'" />
+    </button>
+    <button
+      type="button"
+      [class]="incrementClasses"
+      [disabled]="isIncrementDisabled()"
+      (pointerdown)="onStepPress($event, 1)"
+      (pointerup)="stopRepeat()"
+      (pointerleave)="stopRepeat()"
+      (pointercancel)="stopRepeat()"
+      (contextmenu)="$event.preventDefault()"
+      (click)="onStepClick($event, 1)"
+      [attr.aria-label]="labels.common.increment"
+    >
+      <ui-icon [iconName]="'add'" [size]="'xs'" [color]="'var(--text-primary)'" />
+    </button>
+  </div>
+  <ui-field-error [id]="ids.errorId()" [control]="control()" />
+</div>

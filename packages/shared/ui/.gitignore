@@ -1,0 +1,7 @@
+node_modules/
+dist/
+dist-showcase/
+out-tsc/
+.angular/
+*.log
+.DS_Store

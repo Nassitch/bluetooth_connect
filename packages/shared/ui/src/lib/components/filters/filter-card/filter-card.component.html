@@ -1,0 +1,14 @@
+<div class="flex items-center justify-between gap-4">
+  <h3 class="text-base font-medium text-(--text-primary)">{{ title() }}</h3>
+  @if (clearable()) {
+    <button
+      type="button"
+      class="cursor-pointer text-sm font-medium text-(--primary-text) hover:underline"
+      (click)="cleared.emit()"
+    >
+      {{ clearLabel() }}
+    </button>
+  }
+</div>
+
+<ng-content />

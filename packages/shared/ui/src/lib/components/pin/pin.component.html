@@ -1,0 +1,99 @@
+<div class="otp-container">
+  <input
+    #input0
+    type="text"
+    [class]="'otp-input ' + theme()"
+    [class.filled]="values()[0]"
+    [id]="id + '-0'"
+    maxlength="1"
+    [value]="values()[0]"
+    [disabled]="isDisabled()"
+    (input)="onInput(0, $event)"
+    (keydown)="onKeyDown(0, $event)"
+    (paste)="onPaste(0, $event)"
+    (blur)="onBlur()"
+    pattern="[0-9]*"
+    inputmode="numeric"
+    autocomplete="one-time-code"
+  />
+  <input
+    #input1
+    type="text"
+    [class]="'otp-input ' + theme()"
+    [class.filled]="values()[1]"
+    maxlength="1"
+    [value]="values()[1]"
+    [disabled]="isDisabled()"
+    (input)="onInput(1, $event)"
+    (keydown)="onKeyDown(1, $event)"
+    (paste)="onPaste(1, $event)"
+    (blur)="onBlur()"
+    pattern="[0-9]*"
+    inputmode="numeric"
+    autocomplete="one-time-code"
+  />
+  <input
+    #input2
+    type="text"
+    [class]="'otp-input ' + theme()"
+    [class.filled]="values()[2]"
+    maxlength="1"
+    [value]="values()[2]"
+    [disabled]="isDisabled()"
+    (input)="onInput(2, $event)"
+    (keydown)="onKeyDown(2, $event)"
+    (paste)="onPaste(2, $event)"
+    (blur)="onBlur()"
+    pattern="[0-9]*"
+    inputmode="numeric"
+    autocomplete="one-time-code"
+  />
+  <input
+    #input3
+    type="text"
+    [class]="'otp-input ' + theme()"
+    [class.filled]="values()[3]"
+    maxlength="1"
+    [value]="values()[3]"
+    [disabled]="isDisabled()"
+    (input)="onInput(3, $event)"
+    (keydown)="onKeyDown(3, $event)"
+    (paste)="onPaste(3, $event)"
+    (blur)="onBlur()"
+    pattern="[0-9]*"
+    inputmode="numeric"
+    autocomplete="one-time-code"
+  />
+  <input
+    #input4
+    type="text"
+    [class]="'otp-input ' + theme()"
+    [class.filled]="values()[4]"
+    maxlength="1"
+    [value]="values()[4]"
+    [disabled]="isDisabled()"
+    (input)="onInput(4, $event)"
+    (keydown)="onKeyDown(4, $event)"
+    (paste)="onPaste(4, $event)"
+    (blur)="onBlur()"
+    pattern="[0-9]*"
+    inputmode="numeric"
+    autocomplete="one-time-code"
+  />
+  <input
+    #input5
+    type="text"
+    [class]="'otp-input ' + theme()"
+    [class.filled]="values()[5]"
+    maxlength="1"
+    [value]="values()[5]"
+    [disabled]="isDisabled()"
+    (input)="onInput(5, $event)"
+    (keydown)="onKeyDown(5, $event)"
+    (paste)="onPaste(5, $event)"
+    (blur)="onBlur()"
+    pattern="[0-9]*"
+    inputmode="numeric"
+    autocomplete="one-time-code"
+  />
+</div>

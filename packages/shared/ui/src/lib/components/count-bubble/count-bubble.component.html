@@ -1,0 +1,27 @@
+<span
+  class="group inline-flex shrink-0 items-center cursor-default rounded-full"
+  tabindex="0"
+  [uiTooltip]="tooltip()"
+  [attr.aria-label]="tooltip()"
+>
+  @for (item of stacked(); track $index) {
+    <span
+      class="inline-flex items-center justify-center w-9 h-9 rounded-full border-2 border-(--glace-light) bg-(--background-light) text-sm font-semibold text-(--text-secondary) transition-[margin] duration-200 ease-out not-first:-ml-4 group-hover:not-first:-ml-2.5"
+      aria-hidden="true"
+    >
+      @if (item.icon) {
+        <img [src]="item.icon" alt="" class="w-5 h-5 object-contain" />
+      } @else {
+        {{ initial(item.label) }}
+      }
+    </span>
+  }
+  @if (remaining() > 0) {
+    <span
+      class="inline-flex items-center justify-center min-w-9 h-9 px-2 -ml-3 rounded-full border-2 border-(--primary-light) bg-(--primary) text-sm font-semibold text-(--text-primary) transition-[margin] duration-200 ease-out group-hover:-ml-1.5"
+      aria-hidden="true"
+    >
+      +{{ remaining() }}
+    </span>
+  }
+</span>

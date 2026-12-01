@@ -1,0 +1,60 @@
+<nav [attr.aria-label]="labels.navigation.breadcrumb" data-slot="breadcrumb">
+  <ol
+    data-slot="breadcrumb-list"
+    class="flex flex-wrap items-center gap-1.5 text-sm wrap-break-word text-(--text-secondary)"
+  >
+    @if (showHome()) {
+      <li data-slot="breadcrumb-item" class="inline-flex items-center gap-1">
+        <a
+          routerLink="/"
+          data-slot="breadcrumb-link"
+          class="inline-flex items-center transition-colors hover:text-(--text-primary)"
+        >
+          {{ labels.navigation.home }}
+        </a>
+      </li>
+      @if (items().length > 0) {
+        <ng-container [ngTemplateOutlet]="separator" />
+      }
+    }
+
+    @for (item of items(); track $index; let isLast = $last) {
+      <li data-slot="breadcrumb-item" class="inline-flex items-center gap-1">
+        @if (item.url && !isLast) {
+          <a
+            [routerLink]="item.url"
+            data-slot="breadcrumb-link"
+            class="inline-flex items-center gap-1 transition-colors hover:text-(--text-primary)"
+          >
+            @if (item.icon) {
+              <ui-icon [iconName]="item.icon" [size]="'xs'" />
+            }
+            {{ item.label }}
+          </a>
+        } @else {
+          <span
+            data-slot="breadcrumb-page"
+            role="link"
+            aria-disabled="true"
+            aria-current="page"
+            class="inline-flex items-center gap-1 font-normal text-(--text-primary)"
+          >
+            @if (item.icon) {
+              <ui-icon [iconName]="item.icon" [size]="'xs'" />
+            }
+            {{ item.label }}
+          </span>
+        }
+      </li>
+      @if (!isLast) {
+        <ng-container [ngTemplateOutlet]="separator" />
+      }
+    }
+  </ol>
+</nav>
+
+<ng-template #separator>
+  <li data-slot="breadcrumb-separator" role="presentation" aria-hidden="true">
+    <ui-icon [iconName]="'chevron-right'" [size]="'xxs'" />
+  </li>
+</ng-template>

@@ -1,0 +1,67 @@
+<div [class.disabled]="disabled()">
+  <button
+    #trigger
+    class="cursor-pointer e-secondary-dark"
+    type="button"
+    [class]="dropdownClasses()"
+    [disabled]="disabled()"
+    [attr.aria-label]="ariaLabel() ?? null"
+    [attr.aria-expanded]="dropdownOpen()"
+    [attr.aria-controls]="dropdownOpen() ? menuId : null"
+    aria-haspopup="menu"
+    (click)="toggleDropdown()"
+    (keydown)="onTriggerKeydown($event)"
+  >
+    @if (compact()) {
+      <ui-icon [iconName]="triggerIcon()" [color]="'var(--text-primary)'" [size]="'xs'" />
+    } @else {
+      <span class="dropdown-text">{{ displayText() }}</span>
+      <ui-icon
+        [iconName]="dropdownOpen() ? 'chevron-up' : 'chevron-down'"
+        [size]="'xs'"
+        class="dropdown-chevron"
+        [class.rotated]="dropdownOpen()"
+      />
+    }
+  </button>
+
+  @if (dropdownOpen()) {
+    <div
+      #menu
+      role="menu"
+      [id]="menuId"
+      [attr.aria-label]="ariaLabel() ?? displayText()"
+      (keydown)="onMenuKeydown($event)"
+      class="flex flex-col dropdown-menu bg-(--background-light) text-(--text-primary) border-(--background) gap-1"
+      [class.dropdown-menu-end]="alignEnd()"
+      [class.dropdown-menu-up]="openUp()"
+      [style.top.px]="menuTop()"
+      [style.left.px]="menuLeft()"
+    >
+      @for (option of options(); track option.value) {
+        @if (option.separator) {
+          <div class="dropdown-separator" role="separator"></div>
+        } @else {
+          <button
+            type="button"
+            role="menuitem"
+            tabindex="-1"
+            class="dropdown-item w-full"
+            [class.disabled]="option.disabled"
+            [class.selected]="selectedValue() === option.value"
+            [class.danger]="option.danger"
+            [class.warning]="option.warning"
+            [disabled]="option.disabled"
+            (click)="selectOption(option)"
+          >
+            @if (option.icon) {
+              <ui-icon [iconName]="option.icon" [size]="'xs'" class="dropdown-item-icon" />
+            }
+
+            <span class="dropdown-item-label">{{ option.label }}</span>
+          </button>
+        }
+      }
+    </div>
+  }
+</div>

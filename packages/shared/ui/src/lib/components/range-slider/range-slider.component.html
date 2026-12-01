@@ -1,0 +1,51 @@
+<div class="flex w-full flex-col gap-3">
+  <div
+    role="slider"
+    tabindex="0"
+    class="relative cursor-pointer touch-none select-none rounded-full py-2 outline-none focus-visible:ring-2 focus-visible:ring-(--primary)"
+    aria-valuemin="0"
+    [attr.aria-valuemax]="lastIndex()"
+    [attr.aria-valuenow]="value()"
+    [attr.aria-valuetext]="labels()[value()]"
+    [attr.aria-label]="ariaLabel()"
+    (pointerdown)="onPointerDown($event)"
+    (pointermove)="onPointerMove($event)"
+    (keydown)="onKeyDown($event)"
+  >
+    <div class="grid h-3 gap-3" [style.grid-template-columns]="trackColumns()">
+      @for (segment of segments(); track segment) {
+        <div
+          class="transition-colors duration-300"
+          [class.col-span-1]="segment === 0 || segment === segments().length - 1"
+          [class.col-span-2]="segment !== 0 && segment !== segments().length - 1"
+          [class.rounded-l-full]="segment === 0"
+          [class.rounded-r-full]="segment === segments().length - 1"
+          [class.bg-(--primary)]="segment <= value()"
+          [class.bg-(--primary-light)]="segment > value()"
+        ></div>
+      }
+    </div>
+    <span
+      class="pointer-events-none absolute top-1/2 size-7 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-(--background-light) bg-(--primary) shadow-md transition-[left] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+      [style.left]="thumbLeft()"
+    ></span>
+  </div>
+
+  <div class="grid text-center" [style.grid-template-columns]="labelColumns()">
+    @for (label of labels(); track $index) {
+      <button
+        type="button"
+        tabindex="-1"
+        class="flex cursor-pointer flex-col items-center transition-colors duration-200"
+        [class.text-(--primary)]="value() === $index"
+        [class.text-(--text-secondary)]="value() !== $index"
+        (click)="select($index)"
+      >
+        <span class="text-sm" [class.font-bold]="value() === $index">{{ label }}</span>
+        @if (caption()) {
+          <span class="text-xs">{{ caption() }}</span>
+        }
+      </button>
+    }
+  </div>
+</div>

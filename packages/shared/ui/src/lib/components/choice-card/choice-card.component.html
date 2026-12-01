@@ -1,0 +1,66 @@
+<div
+  [class]="cardClasses()"
+  [class.opacity-50]="disabled()"
+  [class.cursor-not-allowed]="disabled()"
+  [class.cursor-pointer]="!disabled()"
+  [class.ring-1]="checked()"
+  [class.ring-(--primary)]="checked()"
+  (click)="onSelect()"
+>
+  <div
+    [class]="controlClasses"
+    [uiChoiceControl]="type()"
+    [checked]="checked()"
+    [disabled]="disabled()"
+  >
+    @if (image(); as image) {
+      <img [src]="image" alt="" class="w-10 h-10 shrink-0 rounded-full object-cover" />
+    }
+    <div class="choice-card-content">
+      @if (iconConfig()) {
+        @if (isImageFile(iconConfig()!.name)) {
+          <img [src]="iconConfig()!.name" alt="" class="icon-image" />
+        } @else {
+          <ui-icon
+            [iconName]="iconConfig()!.name"
+            [size]="iconConfig()!.size"
+            [color]="iconConfig()!.color ?? 'var(--white)'"
+            [custom]="iconConfig()!.custom"
+          />
+        }
+      }
+      <div class="choice-card-label text-xs sm:text-sm">{{ label() }}</div>
+      @if (description()) {
+        <p class="choice-card-description text-xs sm:text-sm">{{ description() }}</p>
+      }
+    </div>
+  </div>
+  @if (infoText()) {
+    <ui-popover
+      [trigger]="'hover'"
+      [position]="'top'"
+      [text]="infoText()"
+      (click)="$event.stopPropagation()"
+    >
+      <button
+        popover-trigger
+        type="button"
+        class="flex cursor-help rounded-full focus-visible:outline-2 focus-visible:outline-(--primary)"
+        [attr.aria-label]="labels.common.learnMore"
+      >
+        <ui-icon [iconName]="'info'" [size]="'m'" [color]="'var(--primary)'" />
+      </button>
+    </ui-popover>
+  }
+  @if (type() === 'radio') {
+    <ui-radio [checked]="checked()" [decorative]="true" />
+  } @else if (type() === 'button') {
+    <ui-icon aria-hidden="true" [iconName]="'chevron-right'" [size]="'xs'" [color]="'var(--primary)'" />
+  } @else {
+    <span class="custom-checkbox" aria-hidden="true" [attr.data-checked]="checked() || null">
+      <span class="custom-checkbox-indicator">
+        <ui-icon [iconName]="'check'" [size]="'xs'" />
+      </span>
+    </span>
+  }
+</div>

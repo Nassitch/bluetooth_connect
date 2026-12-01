@@ -1,0 +1,10 @@
+.container {
+  margin-block: calc(0.25rem * 32) calc(0.25rem * 12);
+  margin-inline: auto;
+}
+
+.container-xl {
+  max-width: 64rem;
+  padding-inline: calc(0.25rem * 12);
+  padding-block: calc(0.25rem * 16);
+}

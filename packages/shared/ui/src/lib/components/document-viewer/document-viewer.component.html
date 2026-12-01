@@ -1,0 +1,106 @@
+<ui-dialog
+  #dialog
+  [title]="filename()"
+  [size]="'xl'"
+  [showActions]="true"
+  [fullscreenOnMobile]="true"
+  (closed)="onClosed()"
+>
+  <div class="flex flex-col gap-3 max-md:h-full">
+    <div class="flex items-center justify-between gap-2">
+      <span
+        class="page-indicator min-w-16 text-sm font-semibold tabular-nums text-(--text-primary)"
+      >
+        @if (pageIndicator(); as indicator) {
+          {{ labels.viewer.page(indicator) }}
+        }
+      </span>
+
+      <div class="flex items-center gap-2">
+        <ui-button
+          [label]="labels.viewer.zoomOut"
+          [ariaLabel]="labels.viewer.zoomOut"
+          [color]="'secondary-dark'"
+          [icon]="{ name: 'minus' }"
+          [iconOnly]="true"
+          [rounded]="true"
+          [disabled]="!canZoomOut()"
+          (click)="zoomOut()"
+        />
+        <span
+          class="zoom-level w-14 text-center text-sm font-semibold tabular-nums text-(--text-primary)"
+          aria-live="polite"
+        >
+          {{ zoomLabel() }}
+        </span>
+        <ui-button
+          [label]="labels.viewer.zoomIn"
+          [ariaLabel]="labels.viewer.zoomIn"
+          [color]="'secondary-dark'"
+          [icon]="{ name: 'add' }"
+          [iconOnly]="true"
+          [rounded]="true"
+          [disabled]="!canZoomIn()"
+          (click)="zoomIn()"
+        />
+      </div>
+    </div>
+
+    @if (extension()?.toolbar; as toolbar) {
+      <ng-container *ngTemplateOutlet="toolbar" />
+    }
+
+    <div
+      #scroller
+      class="document-scroller h-[calc(90vh-17rem)] min-h-64 overflow-auto [scrollbar-gutter:stable] rounded-(--round-xs) bg-(--background) p-3 max-md:flex-1"
+      [attr.aria-busy]="!view() && !hasFailed()"
+      [style.height]="extension()?.scrollerHeight ?? null"
+    >
+      @if (hasFailed()) {
+        <p
+          class="viewer-error flex h-full items-center justify-center text-sm text-(--text-secondary)"
+        >
+          {{ labels.viewer.loadError }}
+        </p>
+      } @else if (view()) {
+        @if (fitWidth() > 0) {
+          <div class="flex w-max min-w-full flex-col items-center gap-3">
+            @for (page of pages(); track page.pageNumber) {
+              <ui-document-page
+                [page]="page"
+                [fitWidth]="fitWidth()"
+                [zoom]="zoom()"
+                [overlay]="extension()?.pageOverlay ?? null"
+              />
+            }
+          </div>
+        }
+      } @else {
+        <div class="flex h-full items-center justify-center">
+          <ui-spinner [size]="'l'" [color]="'primary'" />
+        </div>
+      }
+    </div>
+  </div>
+
+  <div slot="actions" class="flex w-full flex-wrap justify-center gap-3">
+    @if (extension()?.actions; as actions) {
+      <ng-container *ngTemplateOutlet="actions" />
+    }
+    <ui-button
+      class="print-button"
+      [label]="printLabel()"
+      [color]="'secondary-dark'"
+      [icon]="{ name: 'printer' }"
+      [loading]="isPrinting()"
+      [disabled]="!view() || isPrinting()"
+      (click)="print()"
+    />
+    <ui-button
+      [label]="labels.viewer.download"
+      [icon]="{ name: 'download' }"
+      [disabled]="!view()"
+      (click)="download()"
+    />
+  </div>
+</ui-dialog>

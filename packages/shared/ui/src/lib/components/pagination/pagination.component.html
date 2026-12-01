@@ -1,0 +1,146 @@
+@if (compact()) {
+  <div class="flex justify-center mx-auto items-center space-x-2">
+    @if (meta()!.hasPrevious) {
+      <ui-button
+        [color]="'primary'"
+        [label]="labels.common.previous"
+        [icon]="{ name: 'chevron-left', color: 'var(--text-inverse)' }"
+        [iconOnly]="true"
+        [disabled]="disabled()"
+        (click)="goToPrevious()"
+      />
+    }
+
+    <button
+      type="button"
+      class="w-8 h-8 flex items-center justify-center bg-(--primary) text-(--text-inverse) text-sm font-medium rounded-(--round-xs)"
+      [disabled]="disabled()"
+    >
+      1
+    </button>
+
+    @if (meta()!.hasNext) {
+      <ui-button
+        [color]="'primary'"
+        [label]="labels.common.next"
+        [icon]="{ name: 'chevron-right', color: 'var(--text-inverse)' }"
+        [iconOnly]="true"
+        [disabled]="disabled()"
+        (click)="goToNext()"
+      />
+    }
+  </div>
+} @else if (onlyButtons()) {
+  <div class="flex justify-center mx-auto items-center space-x-2">
+    @if (meta()!.hasPrevious) {
+      <ui-button
+        [color]="'primary'"
+        [label]="labels.common.previous"
+        [icon]="{ name: 'chevron-left', color: 'var(--text-inverse)' }"
+        [iconOnly]="true"
+        [disabled]="!meta()!.hasPrevious || disabled()"
+        (click)="goToPrevious()"
+      />
+    }
+
+    <div class="flex items-center space-x-1">
+      @for (page of visiblePages(); track page) {
+        <button
+          type="button"
+          class="w-8 h-8 flex items-center justify-center text-sm font-medium rounded-(--round-xs)"
+          [class]="
+            page === meta()!.page
+              ? 'bg-(--primary) text-(--text-inverse)'
+              : 'bg-(--primary-light) text-(--text-inverse) hover:opacity-75 cursor-pointer'
+          "
+          [disabled]="disabled()"
+          (click)="goToPage(page)"
+        >
+          {{ page }}
+        </button>
+      }
+    </div>
+
+    <ui-button
+      [color]="'primary'"
+      [label]="labels.common.next"
+      [icon]="{ name: 'chevron-right', color: 'var(--text-inverse)' }"
+      [iconOnly]="true"
+      [disabled]="!meta()!.hasNext || disabled()"
+      (click)="goToNext()"
+    />
+  </div>
+} @else if (meta()) {
+  <div class="flex items-center justify-between bg-(--background) px-4 py-3 rounded-(--round-xs)">
+    <div class="hidden sm:flex sm:flex-1 sm:items-center sm:justify-between">
+      <div class="flex items-center gap-4">
+        <div class="bg-(--background-light) rounded-(--round-xxs) py-1 px-4">
+          <p class="text-sm text-(--text-primary)">
+            {{ labels.pagination.showing }}
+            <span class="font-medium">{{ firstItemIndex() }}</span>
+            {{ labels.pagination.to }}
+            <span class="font-medium">{{
+              Math.min(meta()!.page * meta()!.limit, meta()!.total)
+            }}</span>
+            {{ labels.pagination.of }}
+            <span class="font-medium">{{ meta()!.total }}</span>
+            {{ labels.pagination.results }}
+          </p>
+        </div>
+
+        @if (showPageSize()) {
+          <div class="flex items-center gap-2">
+            <span class="text-sm text-(--text-secondary)" aria-hidden="true"
+              >{{ labels.pagination.itemsPerPage }}</span
+            >
+            <ui-select
+              class="w-20"
+              [label]="labels.pagination.itemsPerPage"
+              [hideLabel]="true"
+              [options]="pageSizeLabels()"
+              [formControl]="pageSizeControl"
+            />
+          </div>
+        }
+      </div>
+
+      <div class="flex items-center space-x-2">
+        <ui-button
+          [color]="'primary'"
+          [label]="labels.common.previous"
+          [icon]="{ name: 'chevron-left', color: 'var(--text-inverse)' }"
+          [iconOnly]="true"
+          [disabled]="!meta()!.hasPrevious || disabled()"
+          (click)="goToPrevious()"
+        />
+
+        <div class="flex items-center space-x-1">
+          @for (page of visiblePages(); track page) {
+            <button
+              type="button"
+              class="w-8 h-8 flex items-center justify-center text-sm font-medium rounded-(--round-xs)"
+              [class]="
+                page === meta()!.page
+                  ? 'bg-(--primary) text-(--text-inverse)'
+                  : 'bg-(--primary-light) text-(--text-inverse) hover:opacity-75 cursor-pointer'
+              "
+              [disabled]="disabled()"
+              (click)="goToPage(page)"
+            >
+              {{ page }}
+            </button>
+          }
+        </div>
+
+        <ui-button
+          [color]="'primary'"
+          [label]="labels.common.next"
+          [icon]="{ name: 'chevron-right', color: 'var(--text-inverse)' }"
+          [iconOnly]="true"
+          [disabled]="!meta()!.hasNext || disabled()"
+          (click)="goToNext()"
+        />
+      </div>
+    </div>
+  </div>
+}

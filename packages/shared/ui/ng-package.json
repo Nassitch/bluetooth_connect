@@ -1,0 +1,17 @@
+{
+  "$schema": "../../node_modules/ng-packagr/ng-package.schema.json",
+  "dest": "dist",
+  "lib": {
+    "entryFile": "src/public-api.ts"
+  },
+  "allowedNonPeerDependencies": [
+    "@crepuscule/core"
+  ],
+  "assets": [
+    "styles/**/*.css",
+    "assets/icons/sprite.svg",
+    "README.md",
+    "COMPONENTS.md",
+    "CHANGELOG.md"
+  ]
+}

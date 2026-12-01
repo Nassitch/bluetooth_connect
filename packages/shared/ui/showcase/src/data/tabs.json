@@ -1,0 +1,15 @@
+[
+  {
+    "id": "tab1",
+    "label": "Onglet 1"
+  },
+  {
+    "id": "tab2",
+    "label": "Onglet 2"
+  },
+  {
+    "id": "tab3",
+    "label": "Onglet 3",
+    "disabled": true
+  }
+]

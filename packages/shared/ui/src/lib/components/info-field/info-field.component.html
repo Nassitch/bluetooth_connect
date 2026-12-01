@@ -1,0 +1,8 @@
+<span class="text-xs text-(--text-secondary)">{{ label() }}</span>
+<div class="text-sm font-medium text-(--text-primary) break-words">
+  @if (value() === undefined) {
+    <ng-content />
+  } @else {
+    {{ value() === null || value() === '' ? emptyValue : value() }}
+  }
+</div>

@@ -1,0 +1,131 @@
+@switch (variant()) {
+  @case ('media') {
+    @if (videoSrc(); as src) {
+      <video
+        [src]="src"
+        [attr.poster]="file().poster ?? null"
+        [attr.aria-label]="alt()"
+        [attr.width]="file().width ?? null"
+        [attr.height]="file().height ?? null"
+        autoplay
+        loop
+        muted
+        [muted]="true"
+        playsinline
+        [class]="mediaClass()"
+      ></video>
+    } @else if (imageSrc(); as src) {
+      <img
+        [src]="src"
+        [alt]="alt()"
+        [attr.width]="file().width ?? null"
+        [attr.height]="file().height ?? null"
+        [attr.loading]="priority() ? 'eager' : 'lazy'"
+        [attr.fetchpriority]="priority() ? 'high' : 'auto'"
+        decoding="async"
+        [class]="mediaClass()"
+      />
+    } @else {
+      <div
+        role="img"
+        [attr.aria-label]="alt()"
+        [style.aspect-ratio]="aspectRatio()"
+        class="relative h-full w-full bg-(--glace-light) text-(--text-secondary)/40"
+      >
+        <svg
+          class="absolute inset-0 h-full w-full"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <line
+            x1="0"
+            y1="0"
+            x2="100"
+            y2="100"
+            stroke="currentColor"
+            stroke-width="2"
+            vector-effect="non-scaling-stroke"
+          />
+          <line
+            x1="100"
+            y1="0"
+            x2="0"
+            y2="100"
+            stroke="currentColor"
+            stroke-width="2"
+            vector-effect="non-scaling-stroke"
+          />
+        </svg>
+      </div>
+    }
+  }
+  @case ('inline') {
+    @if (kind() === 'image' && file().src) {
+      <div class="flex justify-center w-full my-4">
+        <img class="max-w-full rounded-(--round-xxs)" [src]="file().src" [alt]="alt()" />
+      </div>
+    } @else {
+      <div class="flex flex-col justify-center items-center w-24 rounded-(--round-xs) my-1">
+        <ui-icon [iconName]="iconName()" [size]="'m'" [color]="'var(--primary)'" />
+        <p class="text-center break-all mb-1">{{ file().originalName }}</p>
+        @if (file().size; as size) {
+          <p>{{ size | fileSize }}</p>
+        }
+      </div>
+    }
+  }
+  @default {
+    <div
+      class="flex w-70 max-w-full items-center justify-between rounded-(--round-xs) bg-(--background) p-3 gap-2"
+    >
+      <div
+        class="flex h-12 w-12 shrink-0 items-center justify-center rounded-(--round-xs) bg-(--primary-light)"
+      >
+        <ui-icon [iconName]="iconName()" [color]="'var(--primary)'" [size]="'m'" />
+      </div>
+      <div class="flex min-w-0 flex-1 flex-col gap-0.5">
+        <p
+          class="flex min-w-0 text-sm font-semibold text-(--text-primary)"
+          [uiTooltip]="file().originalName"
+        >
+          <span class="truncate">{{ nameParts().base }}</span>
+          <span class="shrink-0">{{ nameParts().extension }}</span>
+        </p>
+        @if (file().createdAt; as createdAt) {
+          <p class="text-xs text-(--text-secondary)">{{ createdAt | fullDateTime }}</p>
+        }
+        <div class="flex flex-wrap items-center gap-2 pt-1 empty:hidden">
+          <ng-content />
+        </div>
+      </div>
+      @if (actions().length) {
+        <ui-dropdown class="shrink-0" [options]="actions()" [compact]="true" />
+      }
+    </div>
+
+    @if (documentLoader(); as loader) {
+      @defer (when viewerRequested()) {
+        <ui-document-viewer
+          #documentViewer
+          [filename]="file().originalName"
+          [loader]="loader"
+          [extension]="viewerExtension()"
+        />
+      }
+    }
+
+    @if (galleryFile(); as current) {
+      <ui-image-viewer
+        [file]="current"
+        [url]="previewUrl()"
+        [loading]="previewLoading()"
+        [iconName]="iconName()"
+        [index]="galleryIndex() ?? 0"
+        [count]="gallery().length"
+        (navigate)="showGalleryAt($event)"
+        (closed)="closeGallery()"
+      />
+    }
+  }
+}

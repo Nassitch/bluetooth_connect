@@ -1,0 +1,33 @@
+[
+  {
+    "key": "id",
+    "label": "id",
+    "sortable": true
+  },
+  {
+    "key": "firstName",
+    "label": "Prénom",
+    "sortable": true
+  },
+  {
+    "key": "lastName",
+    "label": "Nom",
+    "sortable": true
+  },
+  {
+    "key": "email",
+    "label": "Email",
+    "sortable": true,
+    "filterable": true
+  },
+  {
+    "key": "role",
+    "label": "Rôle",
+    "sortable": true
+  },
+  {
+    "key": "status",
+    "label": "Statut",
+    "sortable": true
+  }
+]

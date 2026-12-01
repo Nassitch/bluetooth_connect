@@ -1,0 +1,17 @@
+<ui-filter-card [title]="title()" [clearable]="values().length > 0" (cleared)="cleared.emit()">
+  <div
+    class="flex max-h-72 flex-col overflow-y-auto scrollbar-thin [scrollbar-color:color-mix(in_srgb,var(--text-secondary)_45%,transparent)_transparent] [scrollbar-gutter:stable] pr-4"
+    role="group"
+    [attr.aria-label]="title()"
+  >
+    @for (option of options(); track option.value) {
+      <div class="py-2">
+        <ui-check-box
+          [label]="option.label"
+          [checked]="values().includes(option.value)"
+          (checkedChange)="toggled.emit(option.value)"
+        />
+      </div>
+    }
+  </div>
+</ui-filter-card>

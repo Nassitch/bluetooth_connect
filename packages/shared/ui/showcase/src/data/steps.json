@@ -1,0 +1,20 @@
+[
+  {
+    "id": "step1",
+    "label": "Étape 1",
+    "description": "Configuration",
+    "completed": true
+  },
+  {
+    "id": "step2",
+    "label": "Étape 2",
+    "description": "Informations",
+    "completed": false
+  },
+  {
+    "id": "step3",
+    "label": "Étape 3",
+    "description": "Validation",
+    "completed": false
+  }
+]
