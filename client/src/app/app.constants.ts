@@ -10,7 +10,7 @@ export const DEVICE_ADDRESS_PARAMETER = 'address';
 export const ROOT_SEGMENT = '/';
 
 export const NAVIGATION_TABS: Tab[] = [
-  { id: ROUTE_PATHS.devices, label: 'Appareils', icon: 'router' },
+  { id: ROUTE_PATHS.devices, label: 'Appareils', icon: 'bluetooth-solid' },
   { id: ROUTE_PATHS.history, label: 'Historique', icon: 'clock-solid' },
   { id: ROUTE_PATHS.settings, label: 'Réglages', icon: 'settings-solid' },
 ];
