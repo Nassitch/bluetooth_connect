@@ -12,9 +12,13 @@ use unsupported as platform;
 #[cfg(windows)]
 use winrt as platform;
 
+use std::sync::mpsc::Sender;
+
 use crate::CoreResult;
 use crate::inventory;
-use crate::model::{BluetoothAddress, DeviceDetails, DeviceInfo, InspectOptions, ScanOptions};
+use crate::model::{
+    Advertisement, BluetoothAddress, DeviceDetails, DeviceInfo, InspectOptions, ScanOptions,
+};
 
 pub fn scan(options: &ScanOptions) -> CoreResult<Vec<DeviceInfo>> {
     let raw = platform::collect(options.duration)?;
@@ -23,4 +27,8 @@ pub fn scan(options: &ScanOptions) -> CoreResult<Vec<DeviceInfo>> {
 
 pub fn inspect(address: BluetoothAddress, options: &InspectOptions) -> CoreResult<DeviceDetails> {
     platform::inspect(address, options)
+}
+
+pub fn watch(sender: Sender<Advertisement>) -> CoreResult<()> {
+    platform::watch(sender)
 }

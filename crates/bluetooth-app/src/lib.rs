@@ -2,6 +2,7 @@ mod commands;
 mod constants;
 mod dto;
 mod error;
+mod monitor;
 mod state;
 #[cfg(desktop)]
 mod tray;
@@ -20,10 +21,12 @@ pub fn run() {
     let builder = builder.on_window_event(tray::handle_window_event);
 
     builder
+        .plugin(tauri_plugin_notification::init())
         .setup(|app| {
             let database_path = app.path().app_data_dir()?.join(DATABASE_FILE_NAME);
             let database = Database::open(&database_path)?;
             app.manage(AppState::new(database));
+            monitor::start(app.handle().clone());
             #[cfg(desktop)]
             tray::setup(app.handle())?;
             Ok(())
@@ -36,6 +39,7 @@ pub fn run() {
             commands::history::device_history,
             commands::settings::list_settings,
             commands::settings::update_setting,
+            commands::airpods::airpods_status,
         ])
         .run(tauri::generate_context!())
         .expect(STARTUP_FAILED);

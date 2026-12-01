@@ -132,3 +132,6 @@ pub const CHARACTERISTIC_PROPERTY_FLAGS: &[(GattCharacteristicProperties, Charac
     (GattCharacteristicProperties::ReliableWrites, CharacteristicProperty::ReliableWrite),
     (GattCharacteristicProperties::WritableAuxiliaries, CharacteristicProperty::WritableAuxiliaries),
 ];
+
+pub const WATCH_POLL_MILLISECONDS: u64 = 500;
+pub const WATCHER_ABORTED: &str = "écoute des annonces Bluetooth interrompue par le système";

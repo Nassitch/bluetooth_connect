@@ -11,14 +11,14 @@ pub struct ScanRequest {
     pub include_nearby: Option<bool>,
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct PodStatusDto {
     battery_percent: Option<u8>,
     charging: bool,
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct AppleProximityDto {
     model_id: u16,
@@ -26,6 +26,10 @@ pub struct AppleProximityDto {
     left: PodStatusDto,
     right: PodStatusDto,
     case: PodStatusDto,
+    left_in_ear: bool,
+    right_in_ear: bool,
+    lid_open: Option<bool>,
+    rssi: Option<i16>,
 }
 
 #[derive(Debug, Serialize)]
@@ -89,6 +93,10 @@ impl From<&AppleProximity> for AppleProximityDto {
             left: proximity.left.into(),
             right: proximity.right.into(),
             case: proximity.case.into(),
+            left_in_ear: proximity.left_in_ear,
+            right_in_ear: proximity.right_in_ear,
+            lid_open: proximity.lid_open,
+            rssi: proximity.signal,
         }
     }
 }

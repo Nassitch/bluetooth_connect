@@ -20,6 +20,10 @@ impl DateUtil {
         Duration::from_secs(amount)
     }
 
+    pub fn milliseconds(amount: u64) -> Duration {
+        Duration::from_millis(amount)
+    }
+
     pub fn days(amount: u32) -> SignedDuration {
         SignedDuration::from_hours(i64::from(amount) * HOURS_PER_DAY)
     }

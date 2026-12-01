@@ -7,5 +7,5 @@ pub mod model;
 pub mod storage;
 pub mod util;
 
-pub use backend::{inspect, scan};
+pub use backend::{inspect, scan, watch};
 pub use error::{CoreError, CoreResult};
