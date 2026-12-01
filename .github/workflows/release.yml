@@ -55,6 +55,12 @@ jobs:
           args: --config crates/bluetooth-app/tauri.release.conf.json
           updaterJsonPreferNsis: true
 
+      - name: Add fixed-name copies to the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/release/desktop.sh
+
   android:
     name: Android
     needs: desktop

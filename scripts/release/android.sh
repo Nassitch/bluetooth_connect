@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+source "$(dirname "$0")/assets.sh"
+
 TAG="$GITHUB_REF_NAME"
 VERSION="${TAG#v}"
 PLATFORM="android-aarch64"
-APK_NAME="bluetooth-connect_${VERSION}_aarch64.apk"
+APK_NAME="$ANDROID_APK_NAME"
 OUTPUT_DIR="target/android-release"
 KEYSTORE="$OUTPUT_DIR/release.jks"
 APK_ROOT="crates/bluetooth-app/gen/android/app/build/outputs/apk"

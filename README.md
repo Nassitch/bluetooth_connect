@@ -67,6 +67,8 @@ git push origin v0.2.0
 
 Le numéro de version est lu dans le `package.json` racine (`tauri.conf.json` y renvoie) et le workflow le remplace par celui du tag.
 
+Chaque fichier est aussi publié sous un nom fixe (`scripts/release/assets.sh`), par exemple `bluetooth-connect-windows-x64-setup.exe`. La page `docs/index.html` pointe vers `releases/latest/download/<nom fixe>` : elle s'ouvre directement depuis le disque, sans serveur, et propose toujours la dernière version publiée. Le dossier `docs/` peut aussi être publié tel quel avec GitHub Pages.
+
 L'application lit `https://github.com/Nassitch/bluetooth_connect/releases/latest/download/latest.json` :
 
 - au démarrage, dans la version compilée uniquement : si une version plus récente existe, l'écran d'attente s'affiche pendant le téléchargement et l'installation ;
