@@ -12,8 +12,3 @@ export const BLUETOOTH_COMMANDS = {
 export const BLUETOOTH_EVENTS = {
   airPodsChanged: 'airpods-changed',
 } as const;
-
-export const TAURI_UNAVAILABLE_MESSAGE =
-  "L'accès au Bluetooth nécessite de lancer l'application via Tauri.";
-
-export const UNKNOWN_ERROR_MESSAGE = 'Une erreur inattendue est survenue.';

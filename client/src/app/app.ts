@@ -4,18 +4,21 @@ import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { Tab, TabsComponent, ThemeToggleComponent, ToastComponent } from '@crepuscule/ui';
 import { filter, map } from 'rxjs';
 
-import { APPLICATION_TITLE, NAVIGATION_TABS, ROUTE_PATHS, URL_SEGMENT_PATTERN } from './app.constants';
+import { NAVIGATION_TABS, ROUTE_PATHS, URL_SEGMENT_PATTERN } from './app.constants';
+import { SplashScreenComponent } from './core/layout/splash-screen/splash-screen.component';
+import { UpdaterService } from './core/updater/updater.service';
+import { Brand } from './shared/ui/brand/brand';
 
 @Component({
   selector: 'bc-root',
-  imports: [RouterOutlet, TabsComponent, ThemeToggleComponent, ToastComponent],
+  imports: [Brand, RouterOutlet, SplashScreenComponent, TabsComponent, ThemeToggleComponent, ToastComponent],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
 export class App {
   private readonly router: Router = inject<Router>(Router);
 
-  protected readonly title: string = APPLICATION_TITLE;
+  protected readonly updater: UpdaterService = inject<UpdaterService>(UpdaterService);
   protected readonly tabs: Tab[] = NAVIGATION_TABS;
 
   protected readonly activeTab: Signal<string> = toSignal(

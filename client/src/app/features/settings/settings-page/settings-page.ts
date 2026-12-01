@@ -12,6 +12,7 @@ import {
 
 import { BluetoothService } from '../../../core/bluetooth/bluetooth.service';
 import { PageHeader } from '../../../shared/ui/page-header/page-header';
+import { ApplicationCard } from '../application-card/application-card';
 import {
   BOOLEAN_TRUE,
   SETTING_DESCRIPTORS,
@@ -25,6 +26,7 @@ import { SettingGroup, SettingSection, SettingView } from './settings-page.type'
 @Component({
   selector: 'bc-settings-page',
   imports: [
+    ApplicationCard,
     BentoCardComponent,
     EmptyStateComponent,
     FormsModule,

@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { TAURI_UNAVAILABLE_MESSAGE } from './bluetooth.constants';
+import { TAURI_UNAVAILABLE_MESSAGE } from '../tauri/tauri-command.constants';
 import { BluetoothService } from './bluetooth.service';
 
 describe('BluetoothService', () => {

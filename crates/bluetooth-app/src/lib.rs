@@ -6,6 +6,7 @@ mod monitor;
 mod state;
 #[cfg(desktop)]
 mod tray;
+mod update;
 
 use bluetooth_core::storage::{DATABASE_FILE_NAME, Database};
 use tauri::Manager;
@@ -18,7 +19,12 @@ pub fn run() {
     let builder = tauri::Builder::default();
 
     #[cfg(desktop)]
-    let builder = builder.on_window_event(tray::handle_window_event);
+    let builder = builder
+        .on_window_event(tray::handle_window_event)
+        .plugin(tauri_plugin_updater::Builder::new().build());
+
+    #[cfg(target_os = "android")]
+    let builder = builder.plugin(tauri_plugin_apk_installer::init());
 
     builder
         .plugin(tauri_plugin_notification::init())
@@ -40,6 +46,8 @@ pub fn run() {
             commands::settings::list_settings,
             commands::settings::update_setting,
             commands::airpods::airpods_status,
+            commands::update::check_update,
+            commands::update::install_update,
         ])
         .run(tauri::generate_context!())
         .expect(STARTUP_FAILED);

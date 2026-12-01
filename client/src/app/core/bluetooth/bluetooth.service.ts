@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { InvokeArgs, invoke, isTauri } from '@tauri-apps/api/core';
+import { InvokeArgs } from '@tauri-apps/api/core';
 import { Event, UnlistenFn, listen } from '@tauri-apps/api/event';
 import {
   AirPodsStatus,
@@ -24,12 +24,8 @@ import {
 } from '@bluetooth-connect/shared';
 import { ZodType } from 'zod';
 
-import {
-  BLUETOOTH_COMMANDS,
-  BLUETOOTH_EVENTS,
-  TAURI_UNAVAILABLE_MESSAGE,
-  UNKNOWN_ERROR_MESSAGE,
-} from './bluetooth.constants';
+import { TauriCommandUtil } from '../tauri/tauri-command.util';
+import { BLUETOOTH_COMMANDS, BLUETOOTH_EVENTS } from './bluetooth.constants';
 import { AirPodsListener, BluetoothCommand } from './bluetooth.type';
 
 @Injectable({ providedIn: 'root' })
@@ -67,9 +63,7 @@ export class BluetoothService {
   }
 
   async onAirPodsChange(listener: AirPodsListener): Promise<UnlistenFn> {
-    if (!isTauri()) {
-      throw new Error(TAURI_UNAVAILABLE_MESSAGE);
-    }
+    TauriCommandUtil.ensureAvailable();
     return listen<unknown>(BLUETOOTH_EVENTS.airPodsChanged, (event: Event<unknown>): void => {
       const status = airPodsStatusSchema.safeParse(event.payload);
       if (status.success) {
@@ -78,25 +72,7 @@ export class BluetoothService {
     });
   }
 
-  private async call<T>(
-    command: BluetoothCommand,
-    schema: ZodType<T>,
-    args?: InvokeArgs,
-  ): Promise<T> {
-    if (!isTauri()) {
-      throw new Error(TAURI_UNAVAILABLE_MESSAGE);
-    }
-    try {
-      return schema.parse(await invoke<unknown>(command, args));
-    } catch (error: unknown) {
-      throw new Error(this.describe(error));
-    }
-  }
-
-  private describe(error: unknown): string {
-    if (typeof error === 'string') {
-      return error;
-    }
-    return error instanceof Error ? error.message : UNKNOWN_ERROR_MESSAGE;
+  private call<T>(command: BluetoothCommand, schema: ZodType<T>, args?: InvokeArgs): Promise<T> {
+    return TauriCommandUtil.invoke(command, schema, args);
   }
 }

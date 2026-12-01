@@ -8,6 +8,7 @@ import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { ThemeService, provideUi } from '@crepuscule/ui';
 
 import { routes } from './app.routes';
+import { UpdaterService } from './core/updater/updater.service';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -16,5 +17,6 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(),
     provideUi(),
     provideAppInitializer(ThemeService.initializeAppTheme()),
+    provideAppInitializer(UpdaterService.initializeStartupCheck()),
   ],
 };
